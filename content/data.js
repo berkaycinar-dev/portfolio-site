@@ -93,6 +93,16 @@ window.SITE = {
       featured: true
     },
     {
+      name: "SameDesk",
+      desc: {
+        tr: "Kamerasız sanal birlikte çalışma odaları: kullanıcı temalı bir odaya girer, avatarıyla bir masaya oturur ve pomodoro sayacıyla çalışır. Oda sahneleri three.js ile çiziliyor, Spring Boot backend'i WebSocket ile gerçek zamanlı oda olaylarını taşıyor. Dört kişilik ekip projesi, Vercel'de yayında.",
+        en: "Camera-free virtual coworking rooms: users enter a themed room, sit at a desk with their avatar and work with a pomodoro timer. Room scenes are rendered with three.js, and a Spring Boot backend carries real-time room events over WebSocket. A four-person team project, live on Vercel."
+      },
+      tech: "React 19 · three.js · Spring Boot · PostgreSQL · WebSocket",
+      github: "https://github.com/berkaycinar-dev/SameDesk",
+      demo: "https://samedesk.vercel.app"
+    },
+    {
       name: "Anchorly API",
       desc: {
         tr: "Anchorly'nin arkasındaki REST API: kullanıcı hesaplarını, görevleri, rutinleri ve projeleri PostgreSQL'de saklar, böylece veriler cihazlar arasında taşınır. Argon2id ile şifreleme, kısa ömürlü JWT ve yenilenen refresh token, Zod ile doğrulama ve OpenAPI belgeleri içerir. Vitest ile test edildi.",
