@@ -75,11 +75,14 @@
   }
   function loadCommits() {
     if (!document.getElementById("projects-list") || !window.fetch) return;
+    var repos = (S.projects || []).map(repoOf).filter(Boolean);
     try {
       var c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-      if (c && Date.now() - c.at < CACHE_TTL) { commits = c.counts; return; }
+      // Reuse the cache only if it is fresh and covers every current project,
+      // so a newly added project is counted right away instead of sorting last.
+      var complete = c && repos.every(function (r) { return r in c.counts; });
+      if (complete && Date.now() - c.at < CACHE_TTL) { commits = c.counts; return; }
     } catch (e) { /* storage unavailable */ }
-    var repos = (S.projects || []).map(repoOf).filter(Boolean);
     Promise.all(repos.map(function (r) {
       return countCommits(r).then(function (n) { return [r, n]; }, function () { return null; });
     })).then(function (pairs) {
