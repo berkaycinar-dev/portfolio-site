@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260">
+  <title>Dev server proxy</title>
+  <desc>Browser to same-origin dev server, dev server forwards to separate API; no direct browser-API link</desc>
+  <rect x="1.5" y="1.5" width="697" height="257" fill="#f3f2ee" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- ayni origin sinir cizgisi -->
+  <rect x="16" y="48" width="420" height="164" fill="none" stroke="#6b6b66" stroke-width="3" stroke-dasharray="12 8"/>
+
+  <!-- tarayici + sayfa -->
+  <rect x="30" y="70" width="140" height="120" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="60" y="92" width="80" height="76" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="72" y="106" width="56" height="9" fill="#6b6b66"/>
+  <rect x="72" y="125" width="40" height="9" fill="#6b6b66"/>
+  <rect x="72" y="144" width="48" height="9" fill="#6b6b66"/>
+
+  <!-- dev server (tarayiciyla ayni renk) -->
+  <rect x="282" y="70" width="140" height="120" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="302" y="92" width="100" height="14" fill="#0b0b0b"/>
+  <rect x="302" y="123" width="100" height="14" fill="#0b0b0b"/>
+  <rect x="302" y="154" width="100" height="14" fill="#0b0b0b"/>
+
+  <!-- API (ayri renk) -->
+  <rect x="540" y="70" width="140" height="120" fill="#0b0b0b"/>
+  <rect x="560" y="92" width="100" height="14" fill="#f3f2ee"/>
+  <rect x="560" y="123" width="100" height="14" fill="#f3f2ee"/>
+  <rect x="560" y="154" width="100" height="14" fill="#f3f2ee"/>
+
+  <!-- tarayici -> dev server -->
+  <line x1="170" y1="130" x2="260" y2="130" stroke="#0b0b0b" stroke-width="6"/>
+  <polygon points="258,116 280,130 258,144" fill="#0b0b0b"/>
+
+  <!-- dev server -> API (vurgu: iletme) -->
+  <line x1="422" y1="130" x2="516" y2="130" stroke="#d90000" stroke-width="6"/>
+  <polygon points="514,116 538,130 514,144" fill="#d90000"/>
+</svg>

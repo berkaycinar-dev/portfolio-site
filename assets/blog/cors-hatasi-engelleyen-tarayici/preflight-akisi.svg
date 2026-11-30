@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340">
+  <title>CORS preflight</title>
+  <desc>Small preflight question, approval back, then the actual request and its response</desc>
+  <rect x="1.5" y="1.5" width="697" height="337" fill="#f3f2ee" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- tarayici -->
+  <rect x="24" y="24" width="130" height="292" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="44" y="120" width="90" height="100" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="58" y="138" width="62" height="10" fill="#6b6b66"/>
+  <rect x="58" y="164" width="44" height="10" fill="#6b6b66"/>
+  <rect x="58" y="190" width="54" height="10" fill="#6b6b66"/>
+
+  <!-- sunucu -->
+  <rect x="546" y="24" width="130" height="292" fill="#0b0b0b"/>
+  <rect x="566" y="60" width="90" height="14" fill="#f3f2ee"/>
+  <rect x="566" y="112" width="90" height="14" fill="#f3f2ee"/>
+  <rect x="566" y="164" width="90" height="14" fill="#f3f2ee"/>
+  <rect x="566" y="216" width="90" height="14" fill="#f3f2ee"/>
+  <rect x="566" y="268" width="90" height="14" fill="#f3f2ee"/>
+
+  <!-- 1: on kontrol sorusu (ince, kesikli, kucuk paket) -->
+  <line x1="154" y1="70" x2="522" y2="70" stroke="#0b0b0b" stroke-width="4" stroke-dasharray="14 10"/>
+  <polygon points="522,60 542,70 522,80" fill="#0b0b0b"/>
+  <rect x="320" y="56" width="28" height="28" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- 2: onay donusu (ince, vurgulu onay isareti) -->
+  <line x1="546" y1="125" x2="178" y2="125" stroke="#0b0b0b" stroke-width="4"/>
+  <polygon points="180,115 160,125 180,135" fill="#0b0b0b"/>
+  <rect x="320" y="103" width="44" height="44" fill="#d90000" stroke="#0b0b0b" stroke-width="3"/>
+  <polyline points="330,125 339,135 354,113" fill="none" stroke="#ffffff" stroke-width="6"/>
+
+  <!-- 3: asil istek (kalin, buyuk paket) -->
+  <line x1="154" y1="200" x2="512" y2="200" stroke="#0b0b0b" stroke-width="14"/>
+  <polygon points="510,178 544,200 510,222" fill="#0b0b0b"/>
+  <rect x="300" y="176" width="72" height="48" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- 4: cevap (kalin, buyuk paket) -->
+  <line x1="546" y1="272" x2="190" y2="272" stroke="#0b0b0b" stroke-width="14"/>
+  <polygon points="192,250 158,272 192,294" fill="#0b0b0b"/>
+  <rect x="320" y="248" width="72" height="48" fill="#ecebe6" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="334" y="262" width="44" height="8" fill="#0b0b0b"/>
+  <rect x="334" y="276" width="30" height="8" fill="#0b0b0b"/>
+</svg>
