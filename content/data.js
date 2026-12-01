@@ -227,6 +227,7 @@ window.SITE = {
      New certificate: { name: "Certificate name", issuer: "Issuing organization" },
      For a translated name: name: { tr: "…", en: "…" }  */
   certs: [
+    { name: "APIs", issuer: "Meta" },
     { name: "Foundations of User Experience (UX) Design", issuer: "Google" },
     { name: "Generative AI: Introduction and Applications", issuer: "IBM" },
     { name: "Database Design and Basic SQL in PostgreSQL", issuer: "University of Michigan" },
