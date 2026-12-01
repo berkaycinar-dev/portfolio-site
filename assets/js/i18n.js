@@ -43,6 +43,7 @@
     /* skills */
     "04 — Beceriler": "04 — Skills", "Araçlar ve sertifikalar.": "Tools and certificates.",
     "Sertifikalar": "Certificates", "Öğrendiklerim, belgeli.": "What I've learned, documented.",
+    "Tüm sertifikalar LinkedIn'de": "All certificates on LinkedIn",
 
     /* blog page */
     "05 — Blog": "05 — Blog", "Haftalık notlar.": "Weekly notes.",
