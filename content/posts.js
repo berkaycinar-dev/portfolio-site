@@ -21,6 +21,7 @@
 window.POSTS = [
   {
     slug: "cors-hatasi-engelleyen-tarayici",
+    issue: 2,
     date: "2026-11-30",
     tag: "Web",
     title: "CORS hatası: engelleyen sunucu değil, tarayıcı",
@@ -80,9 +81,9 @@ server: { proxy: { '/api': { target: 'http://localhost:4000', changeOrigin: true
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS" target="_blank" rel="noopener">MDN: Cross-Origin Resource Sharing (CORS)</a></li>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy" target="_blank" rel="noopener">MDN: Same-origin policy</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy" target="_blank" rel="noopener">MDN: Same-origin policy</a></li>
         <li><a href="https://fetch.spec.whatwg.org/#http-cors-protocol" target="_blank" rel="noopener">WHATWG Fetch Standard: CORS protocol</a></li>
-        <li><a href="https://expressjs.com/en/resources/middleware/cors.html" target="_blank" rel="noopener">Express: cors middleware</a></li>
+        <li><a href="https://expressjs.com/en/resources/middleware/cors/" target="_blank" rel="noopener">Express: cors middleware</a></li>
         <li><a href="https://vite.dev/config/server-options.html#server-proxy" target="_blank" rel="noopener">Vite: server.proxy</a></li>
       </ul>
     `,
@@ -145,9 +146,9 @@ server: { proxy: { '/api': { target: 'http://localhost:4000', changeOrigin: true
         <h2>Sources</h2>
         <ul>
           <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS" target="_blank" rel="noopener">MDN: Cross-Origin Resource Sharing (CORS)</a></li>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy" target="_blank" rel="noopener">MDN: Same-origin policy</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy" target="_blank" rel="noopener">MDN: Same-origin policy</a></li>
           <li><a href="https://fetch.spec.whatwg.org/#http-cors-protocol" target="_blank" rel="noopener">WHATWG Fetch Standard: CORS protocol</a></li>
-          <li><a href="https://expressjs.com/en/resources/middleware/cors.html" target="_blank" rel="noopener">Express: cors middleware</a></li>
+          <li><a href="https://expressjs.com/en/resources/middleware/cors/" target="_blank" rel="noopener">Express: cors middleware</a></li>
           <li><a href="https://vite.dev/config/server-options.html#server-proxy" target="_blank" rel="noopener">Vite: server.proxy</a></li>
         </ul>
       `
@@ -155,6 +156,7 @@ server: { proxy: { '/api': { target: 'http://localhost:4000', changeOrigin: true
   },
   {
     slug: "rag-kutuphane-degil-fikir",
+    issue: 1,
     date: "2026-11-22",
     tag: "RAG",
     title: "RAG bir kütüphane değil, bir fikir",
@@ -232,7 +234,7 @@ Soru: JWT nedir?</code></pre>
         <li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis ve ark. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></li>
         <li><a href="https://docs.langchain.com/oss/python/langchain/rag" target="_blank" rel="noopener">LangChain dokümanı: RAG öğreticisi</a></li>
         <li><a href="https://huggingface.co/docs/transformers/model_doc/rag" target="_blank" rel="noopener">Hugging Face Transformers dokümanı: RAG model sayfası</a></li>
-        <li><a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-similarity.html" target="_blank" rel="noopener">Elasticsearch dokümanı: Similarity module</a></li>
+        <li><a href="https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity" target="_blank" rel="noopener">Elasticsearch dokümanı: Similarity module</a></li>
         <li><a href="https://developers.openai.com/api/docs/guides/embeddings" target="_blank" rel="noopener">OpenAI dokümanı: Embeddings rehberi</a></li>
         <li><a href="https://arxiv.org/abs/2407.16833" target="_blank" rel="noopener">Li ve ark. (2024), Retrieval Augmented Generation or Long-Context LLMs?</a></li>
         <li><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Liu ve ark. (2023), Lost in the Middle</a></li>
@@ -315,51 +317,11 @@ Question: What is a JWT?</code></pre>
           <li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis et al. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></li>
           <li><a href="https://docs.langchain.com/oss/python/langchain/rag" target="_blank" rel="noopener">LangChain docs: RAG tutorial</a></li>
           <li><a href="https://huggingface.co/docs/transformers/model_doc/rag" target="_blank" rel="noopener">Hugging Face Transformers docs: RAG model page</a></li>
-          <li><a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-similarity.html" target="_blank" rel="noopener">Elasticsearch docs: Similarity module</a></li>
+          <li><a href="https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity" target="_blank" rel="noopener">Elasticsearch docs: Similarity module</a></li>
           <li><a href="https://developers.openai.com/api/docs/guides/embeddings" target="_blank" rel="noopener">OpenAI docs: Embeddings guide</a></li>
           <li><a href="https://arxiv.org/abs/2407.16833" target="_blank" rel="noopener">Li et al. (2024), Retrieval Augmented Generation or Long-Context LLMs?</a></li>
           <li><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Liu et al. (2023), Lost in the Middle</a></li>
         </ul>
-      `
-    }
-  },
-  {
-    slug: "coming-soon-weekly-blog",
-    date: "2026-11-22",
-    tag: "Duyuru",
-    title: "Yakında burada: haftalık blog",
-    summary: "Her hafta öğrendiklerimi, denediklerimi ve projelerimden notları paylaşacağım. İlk yazılar çok yakında.",
-    body: `
-      <p>Merhaba! Burası çok yakında her hafta güncellenen bir blog olacak.</p>
-      <h2>Neler paylaşacağım?</h2>
-      <ul>
-        <li>Hafta içinde öğrendiğim bir konu (React, SQL, C# ...)</li>
-        <li>Üzerinde çalıştığım projelerden notlar ve karşılaştığım zorluklar</li>
-        <li>Staj ve üniversite deneyimlerim</li>
-        <li>Okuduğum makalelerden ve izlediğim eğitimlerden özetler</li>
-      </ul>
-      <h2>Neden yazıyorum?</h2>
-      <p>Öğrendiğim bir şeyi yazıya dökmek, onu gerçekten anlamamı sağlıyor. Aynı yolda ilerleyenlere de faydası olursa çok sevinirim.</p>
-      <blockquote>Küçük ama düzenli yazmak, büyük ama nadir yazmaktan iyidir.</blockquote>
-      <p>Takipte kalın, ilk yazılar çok yakında burada. Görüşmek üzere!</p>
-    `,
-    en: {
-      tag: "Announcement",
-      title: "Coming soon: a weekly blog",
-      summary: "Every week I will share what I learned, what I tried and notes from my projects. The first posts are coming very soon.",
-      body: `
-        <p>Hello! Very soon this place will be a blog updated every week.</p>
-        <h2>What will I share?</h2>
-        <ul>
-          <li>A topic I learned during the week (React, SQL, C# ...)</li>
-          <li>Notes from the projects I work on and the challenges I run into</li>
-          <li>My internship and university experiences</li>
-          <li>Summaries of articles I read and courses I watched</li>
-        </ul>
-        <h2>Why am I writing?</h2>
-        <p>Writing down something I learned helps me truly understand it. If it helps others on the same path, I will be very happy.</p>
-        <blockquote>Writing a little but regularly beats writing a lot but rarely.</blockquote>
-        <p>Stay tuned, the first posts will be here very soon. See you!</p>
       `
     }
   }

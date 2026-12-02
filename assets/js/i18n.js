@@ -9,6 +9,7 @@
 (function () {
   var D = {
     /* menu and footer */
+    "İçeriğe geç": "Skip to content",
     "Ana Sayfa": "Home", "Hakkımda": "About", "Projeler": "Projects", "Deneyim": "Experience",
     "Beceriler": "Skills", "İletişim": "Contact",
     "Yazılım Mühendisliği Öğrencisi · Ankara": "Software Engineering Student · Ankara",
@@ -17,7 +18,7 @@
     "Yazılım Mühendisliği Öğrencisi": "Software Engineering Student",
     "Arayüzleri düzenli, anlaşılır ve canlıda çalışır hâle getiren; front-end odaklı, full-stack yönünde ilerleyen bir geliştirici adayı.":
       "An aspiring developer, front-end focused and moving toward full-stack, who turns interfaces into tidy, clear products that run live.",
-    "Projelere göz at": "Browse projects", "Blog'u oku": "Read the blog",
+    "Projelere göz at": "Browse projects", "Blog'u oku": "Read the blog", "CV'ye göz at": "View CV",
     "Son yazı": "Latest post", "Tüm yazılar →": "All posts →",
     "Öne çıkan": "Featured", "Öne çıkan proje": "A featured project", "Tüm projeler →": "All projects →",
     "Keşfet": "Explore", "Sayfalar": "Pages",

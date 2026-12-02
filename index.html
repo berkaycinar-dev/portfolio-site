@@ -9,10 +9,15 @@
 <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="canonical" href="https://www.berkaycinar.dev/">
+<link rel="alternate" hreflang="tr" href="https://www.berkaycinar.dev/">
+<link rel="alternate" hreflang="en" href="https://www.berkaycinar.dev/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://www.berkaycinar.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Berkay Çınar">
-<meta property="og:title" content="Ana Sayfa — Berkay Çınar">
-<meta property="og:description" content="Berkay Çınar — Yazılım Mühendisliği öğrencisi. Projeler, deneyim ve haftalık blog.">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Berkay Çınar — Yazılım Mühendisliği Öğrencisi">
+<meta property="og:description" content="Berkay Çınar: front-end odaklı, full-stack yönünde ilerleyen Yazılım Mühendisliği öğrencisi; projeler, deneyim ve haftalık blog.">
 <meta property="og:image" content="https://www.berkaycinar.dev/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,38 +26,39 @@
 <meta name="twitter:image" content="https://www.berkaycinar.dev/assets/og-image.png">
 <meta property="og:url" content="https://www.berkaycinar.dev/">
 <title>Ana Sayfa — Berkay Çınar</title>
-<meta name="description" content="Berkay Çınar — Yazılım Mühendisliği öğrencisi. Ana Sayfa.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Berkay Çınar: front-end odaklı, full-stack yönünde ilerleyen Yazılım Mühendisliği öğrencisi; projeler, deneyim ve haftalık blog.">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Berkay Çınar","url":"https://www.berkaycinar.dev/","jobTitle":"Yazılım Mühendisliği Öğrencisi","sameAs":["https://github.com/berkaycinar-dev","https://www.linkedin.com/in/berkaycinar-dev"]}</script>
 </head>
 <body>
+<a class="skip" href="#main">İçeriğe geç</a>
 
 <header class="top"><div class="wrap row">
   <a class="logo" href="/"><i></i>Berkay Çınar</a>
   <nav aria-label='Ana menü'><a href="/" aria-current="page">Ana Sayfa</a><a href="/about">Hakkımda</a><a href="/projects">Projeler</a><a href="/experience">Deneyim</a><a href="/skills">Beceriler</a><a href="/blog">Blog</a><a href="/contact">İletişim</a></nav>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="main">
   <section class="hero">
     <div class="hero-main">
       <div class="kicker">Yazılım Mühendisliği Öğrencisi</div>
       <h1 class="display">Berkay <em>Çınar</em></h1>
       <p class="lead">Arayüzleri düzenli, anlaşılır ve canlıda çalışır hâle getiren; front-end odaklı, full-stack yönünde ilerleyen bir geliştirici adayı.</p>
-      <div class="btnrow"><a class="btn" href="/projects">Projelere göz at</a><a class="btn ghost" href="/blog">Blog'u oku</a></div>
+      <div class="btnrow"><a class="btn" href="/projects">Projelere göz at</a><a class="btn ghost" href="/blog">Blog'u oku</a><a class="btn ghost" href="/assets/Berkay_Cinar_CV.pdf" target="_blank" rel="noopener">CV'ye göz at</a></div>
     </div>
-    <dl class="facts" id="facts-list" data-dyn></dl>
+    <dl class="facts" id="facts-list" data-dyn><!-- build:facts --><dt>Okul</dt><dd>OSTİM Teknik Üniversitesi · GNO 3.84</dd><dt>Odak</dt><dd>React, Front-end, Veritabanı, AI destekli geliştirme</dd><dt>Konum</dt><dd>Ankara / Etimesgut</dd><dt>Diller</dt><dd>Türkçe · İngilizce B1+</dd><!-- /build:facts --></dl>
   </section>
 
   <section class="block">
     <div class="shead"><span class="kicker">Blog</span><h2>Son yazı</h2><a class="more" href="/blog">Tüm yazılar →</a></div>
-    <div id="latest" data-dyn></div>
+    <div id="latest" data-dyn><!-- build:latest --><a class="post" href="/blog/cors-hatasi-engelleyen-tarayici"><div class="meta"><span>Hafta 2</span><span>30 Kasım 2026</span><span>Web</span></div><h3 class="ttl">CORS hatası: engelleyen sunucu değil, tarayıcı</h3><p>Frontend'i backend'e ilk bağladığında konsolda kırmızı bir CORS hatası gördüysen bu yazı senin için. Origin ne, tarayıcı neden duruyor ve çözüm neden sunucu tarafında?</p><span class="more">Yazıyı oku →</span></a><!-- /build:latest --></div>
   </section>
 
   <section class="block">
     <div class="shead"><span class="kicker">Öne çıkan</span><h2>Öne çıkan proje</h2><a class="more" href="/projects">Tüm projeler →</a></div>
-    <div id="featured" data-dyn></div>
+    <div id="featured" data-dyn><!-- build:featured --><article class="proj"><span class="n">01</span><div><h3 class="ttl">Anchorly<span class="badge">Canlı</span></h3><p>Görev ve alışkanlık takip uygulaması: tekrarlayan görevler, sürükle-bırak sıralama, aylık rutin tablosu, takvim, 6 tema ve Türkçe/İngilizce dil desteği. Vitest ile test edildi, Vercel'de yayında.</p><span class="st">React 19 · Vite · CSS · Vitest</span></div><div class="links"><a class="lnk" href="https://anchorly-app.vercel.app/" target="_blank" rel="noopener">Canlı demo ↗</a><a class="lnk" href="https://github.com/berkaycinar-dev/Anchorly" target="_blank" rel="noopener">GitHub ↗</a></div></article><!-- /build:featured --></div>
   </section>
 
   <section class="block">
@@ -66,15 +72,12 @@
   </section>
 </main>
 <footer class="foot"><div class="wrap"><b>Berkay Çınar</b><span>Yazılım Mühendisliği Öğrencisi · Ankara</span><a href="mailto:berkaycnr6767@gmail.com">berkaycnr6767@gmail.com</a><span>© 2026</span></div></footer>
-<script src="content/posts.js"></script>
-<script src="content/data.js"></script>
-<script src="assets/js/i18n.js"></script>
-<script src="assets/js/theme.js"></script>
-<script src="assets/js/site.js"></script>
-<script src="assets/js/blog.js"></script>
-<script>
-(function(){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.06});
-document.querySelectorAll('.block,.proj,.exp,.post,.col').forEach(function(el){el.classList.add('rv');io.observe(el)})})();
-</script>
+<script src="/content/posts.js" defer></script>
+<script src="/content/data.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/blog.js" defer></script>
+<script src="/assets/js/reveal.js" defer></script>
 </body>
 </html>

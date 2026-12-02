@@ -26,21 +26,23 @@
     return '<a class="lnk" href="' + url + '" target="_blank" rel="noopener">' + label + "</a>";
   };
 
-  function projItem(p, i) {
+  /* h: heading level of the card title (2 under the page title, 3 under a section heading) */
+  function projItem(p, i, h) {
+    h = h || 2;
     var links = "";
     if (p.demo) links += ext(p.demo, UI[lang()].demo);
     if (p.github) links += ext(p.github, UI[lang()].github);
     var badge = p.live || p.demo ? '<span class="badge">' + UI[lang()].live + "</span>" : "";
     return '<article class="proj"><span class="n">' + String(i + 1).padStart(2, "0") + "</span><div>" +
-      "<h3>" + t(p.name) + badge + "</h3><p>" + t(p.desc) + "</p>" +
+      "<h" + h + ' class="ttl">' + t(p.name) + badge + "</h" + h + "><p>" + t(p.desc) + "</p>" +
       (p.tech ? '<span class="st">' + p.tech + "</span>" : "") +
       "</div><div class=\"links\">" + links + "</div></article>";
   }
 
   function jobItem(j) {
     var b = list(j.bullets);
-    return '<div class="exp"><div class="d">' + t(j.date) + "</div><div><h3>" + t(j.role) +
-      ", <span>" + t(j.company) + "</span></h3>" +
+    return '<div class="exp"><div class="d">' + t(j.date) + "</div><div><h2 class=\"ttl\">" + t(j.role) +
+      ", <span>" + t(j.company) + "</span></h2>" +
       (b.length ? "<ul>" + b.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : "") +
       "</div></div>";
   }
@@ -48,57 +50,22 @@
   function fill(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
 
   /* ---------- order projects by their GitHub commit count (most first) ----------
-     Counts come from the GitHub API and are cached for a few hours. Until they arrive,
-     or if the API cannot be reached, the order in data.js is used. */
-  var commits = {};
-  var CACHE_KEY = "projectCommits";
-  var CACHE_TTL = 6 * 60 * 60 * 1000;
-  var repoOf = function (p) {
-    var m = p.github && p.github.match(/github\.com\/([^\/]+\/[^\/#?]+)/);
-    return m ? m[1].replace(/\.git$/, "") : null;
-  };
+     Counts are stored in data.js ("commits") and refreshed with
+     "node scripts/build-posts.mjs --github"; the page makes no API calls.
+     Projects without a count keep their data.js order, after the counted ones. */
   function sortedProjects() {
     return (S.projects || []).map(function (p, i) { return { p: p, i: i }; })
       .sort(function (a, b) {
-        var ca = commits[repoOf(a.p)], cb = commits[repoOf(b.p)];
+        var ca = a.p.commits, cb = b.p.commits;
         return (cb != null ? cb : -1) - (ca != null ? ca : -1) || a.i - b.i;
       })
       .map(function (x) { return x.p; });
-  }
-  function countCommits(repo) {
-    return fetch("https://api.github.com/repos/" + repo + "/commits?per_page=1")
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        var last = (r.headers.get("Link") || "").match(/[?&]page=(\d+)[^>]*>;\s*rel="last"/);
-        return last ? +last[1] : r.json().then(function (a) { return a.length; });
-      });
-  }
-  function loadCommits() {
-    if (!document.getElementById("projects-list") || !window.fetch) return;
-    var repos = (S.projects || []).map(repoOf).filter(Boolean);
-    try {
-      var c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-      // Reuse the cache only if it is fresh and covers every current project,
-      // so a newly added project is counted right away instead of sorting last.
-      var complete = c && repos.every(function (r) { return r in c.counts; });
-      if (complete && Date.now() - c.at < CACHE_TTL) { commits = c.counts; return; }
-    } catch (e) { /* storage unavailable */ }
-    Promise.all(repos.map(function (r) {
-      return countCommits(r).then(function (n) { return [r, n]; }, function () { return null; });
-    })).then(function (pairs) {
-      var counts = {};
-      pairs.forEach(function (x) { if (x) counts[x[0]] = x[1]; });
-      if (!Object.keys(counts).length) return;
-      commits = counts;
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), counts: counts })); } catch (e) { /* ignore */ }
-      render();
-    });
   }
 
   function render() {
     var projects = sortedProjects();
     var shown = expanded ? projects : projects.slice(0, visible);
-    fill("projects-list", shown.map(projItem).join(""));
+    fill("projects-list", shown.map(function (p, i) { return projItem(p, i, 2); }).join(""));
     var rest = projects.length - shown.length;
     fill("projects-more", rest > 0
       ? '<button type="button" class="btn ghost" id="show-more">' + UI[lang()].more + " (" + rest + ")</button>"
@@ -106,12 +73,12 @@
 
     var fi = projects.findIndex(function (p) { return p.featured; });
     if (fi < 0) fi = 0;
-    fill("featured", projects.length ? projItem(projects[fi], 0) : "");
+    fill("featured", projects.length ? projItem(projects[fi], 0, 3) : "");
 
     fill("jobs-list", (S.jobs || []).map(jobItem).join(""));
 
     fill("skills-list", (S.skills || []).map(function (s) {
-      return '<div class="col"><h4>' + t(s.label) + "</h4><p>" + t(s.items) + "</p></div>";
+      return '<div class="col"><h2 class="ttl">' + t(s.label) + "</h2><p>" + t(s.items) + "</p></div>";
     }).join(""));
 
     fill("certs-list", (S.certs || []).map(function (c) {
@@ -125,12 +92,12 @@
     fill("about-text", list(P.about).map(function (x) { return "<p>" + x + "</p>"; }).join(""));
 
     fill("education-list", (P.education || []).map(function (e) {
-      return '<div class="exp"><div class="d">' + t(e.date) + "</div><div><h3>" + t(e.title) +
+      return '<div class="exp"><div class="d">' + t(e.date) + "</div><div><h3 class=\"ttl\">" + t(e.title) +
         ", <span>" + t(e.place) + "</span></h3>" + (e.note ? '<p class="sub">' + t(e.note) + "</p>" : "") + "</div></div>";
     }).join(""));
 
     fill("languages-list", (P.languages || []).map(function (l) {
-      return '<div class="col"><h4>' + t(l.name) + "</h4><p>" + t(l.level) + "</p></div>";
+      return '<div class="col"><h3 class="ttl">' + t(l.name) + "</h3><p>" + t(l.level) + "</p></div>";
     }).join(""));
   }
 
@@ -144,7 +111,6 @@
     if (first) { first.setAttribute("tabindex", "-1"); first.focus({ preventScroll: true }); }
   });
 
-  loadCommits();
-  render();
+render();
   document.addEventListener("langchange", render);
 })();

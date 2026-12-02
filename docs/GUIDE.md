@@ -38,15 +38,20 @@ Her iki dosyanın en üstündeki yorumda şablonlar da yazıyor.
   },
 ```
 
-Kendiliğinden güncellenenler: blog listesi, ana sayfadaki "Son yazı", yazı sayfası, önceki/sonraki bağlantıları.
-Başlangıçtaki "Yakında burada" duyurusunu (`coming-soon-weekly-blog`) ilk gerçek yazınızdan sonra silebilir ya da bırakabilirsiniz.
-`issue` (hafta numarası) isteğe bağlıdır; yazmazsanız "Hafta N" etiketi çıkmaz.
+Ardından yazı sayfasını üretin (Node gerekir, kurulum yok):
+
+```bash
+node scripts/build-posts.mjs
+```
+
+Bu komut `blog/<slug>.html` sayfasını (adres: `/blog/<slug>`), blog listesinin ve ana sayfanın statik kısmını ve `sitemap.xml`i günceller. Çıkan dosyaları da commit edin; Vercel'de derleme adımı yok.
+`issue` (hafta numarası) yayın sırasına göre artar (ilk yazı 1); yazmazsanız "Hafta N" etiketi çıkmaz.
 
 ---
 
 ## 2) Yeni proje → `content/data.js` içindeki `projects`
 
-Listenin herhangi bir yerine ekleyin. Projeler, GitHub reposundaki commit sayısına göre (en çok olan üstte) otomatik sıralanır:
+Listenin herhangi bir yerine ekleyin. Projeler `commits` alanına (GitHub commit sayısı) göre, en çok olan üstte sıralanır:
 
 ```js
     {
@@ -62,7 +67,8 @@ Listenin herhangi bir yerine ekleyin. Projeler, GitHub reposundaki commit sayıs
 - `demo` yazarsanız "Canlı" rozeti ve "Canlı demo ↗" bağlantısı otomatik çıkar.
 - `featured: true` olan ilk proje ana sayfada gösterilir. Başka projeyi öne çıkaracaksanız eskisinden `featured` satırını silin.
 - Numaralar (01, 02 ...) otomatik verilir.
-- Commit sayıları ziyaretçinin tarayıcısında GitHub API'den alınır ve 6 saat önbellekte tutulur. GitHub'a ulaşılamazsa `data.js` içindeki sıra kullanılır; bu yüzden listeyi kabaca commit sayısına göre dizili tutmak iyi olur. `github` bağlantısı olmayan projeler en sona düşer.
+- Commit sayıları `data.js` içindeki `commits` alanında durur; sayfa GitHub API'ye istek atmaz. Güncellemek için `node scripts/build-posts.mjs --github` çalıştırın. `commits` alanı olmayan projeler en sona düşer, aralarında `data.js` sırası korunur.
+- `data.js`te ana sayfadaki bilgileri ya da öne çıkan projeyi değiştirdiyseniz `node scripts/build-posts.mjs` çalıştırın (JavaScript kapalıyken görünen statik kopya güncellenir).
 
 ## 3) Yeni deneyim → `jobs`
 
@@ -109,7 +115,7 @@ Mevcut kategoriye eklemek için ilgili `items` metninin sonuna `, Yeni Beceri` y
 
 ## Bu dosyalarda DEĞİŞMESİ GEREKMEYENLER
 
-`assets/css/style.css` (tasarım) ve `assets/js/` klasörü (`site.js`, `blog.js`, `i18n.js`, `theme.js` — çalışma mantığı).
+`assets/css/style.css` (tasarım) ve `assets/js/` klasörü (`site.js`, `blog.js`, `i18n.js`, `theme.js`, `reveal.js` — çalışma mantığı).
 Menü, sayfa başlıkları ve düğmeler gibi **sabit metinleri** değiştirirseniz, `assets/js/i18n.js` içindeki aynı Türkçe cümleyi de güncelleyin (aksi halde İngilizce modda çevrilmez).
 
 ## Sayfalama (uzun listeler)

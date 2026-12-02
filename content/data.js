@@ -10,7 +10,7 @@
   If you leave out the English text, the Turkish one is shown.
 
   Where to add:
-    - projects -> anywhere; the Projects page sorts them by GitHub commit count (most first)
+    - projects -> anywhere; the Projects page sorts them by the "commits" field (most first)
     - jobs     -> at the TOP of the list (newest first)
     - certs, skills  -> anywhere
 */
@@ -66,8 +66,9 @@ window.SITE = {
 
   /* ============================ PROJECTS ============================
      To add a project, copy this template and paste it into the list.
-     The site orders projects by their GitHub commit count (most first); this list
-     order is only used as a fallback, and for projects with the same count or no repo:
+     The site orders projects by their "commits" count (most first); this list
+     order is only used for projects with the same count or no count.
+     "commits" is written by: node scripts/build-posts.mjs --github  (no API calls on the page):
 
      {
        name: "Project Name",
@@ -88,6 +89,7 @@ window.SITE = {
       },
       tech: "React 19 · Vite · CSS · Vitest",
       github: "https://github.com/berkaycinar-dev/Anchorly",
+      commits: 261,
       demo: "https://anchorly-app.vercel.app/",
       live: true,
       featured: true
@@ -95,11 +97,12 @@ window.SITE = {
     {
       name: "SameDesk",
       desc: {
-        tr: "Kamerasız sanal birlikte çalışma odaları: kullanıcı temalı bir odaya girer, avatarıyla bir masaya oturur ve pomodoro sayacıyla çalışır. Oda sahneleri three.js ile çiziliyor, Spring Boot backend'i WebSocket ile gerçek zamanlı oda olaylarını taşıyor. Dört kişilik ekip projesi, Vercel'de yayında.",
-        en: "Camera-free virtual coworking rooms: users enter a themed room, sit at a desk with their avatar and work with a pomodoro timer. Room scenes are rendered with three.js, and a Spring Boot backend carries real-time room events over WebSocket. A four-person team project, live on Vercel."
+        tr: "Kamerasız sanal birlikte çalışma odaları: kullanıcı temalı bir odaya girer, avatarıyla bir masaya oturur ve pomodoro sayacıyla çalışır. Oda sahneleri three.js ile çiziliyor, Spring Boot backend'i WebSocket ile gerçek zamanlı oda olaylarını taşıyor. Dört kişilik ekip projesi, Vercel'de yayında. Odalar, davet kodu, yarış modu, avatar kaydetme ve GitHub commit bonusu gibi özellikleri backend'den arayüze uçtan uca geliştirdim; frontend'i canlı backend'e bağlayan entegrasyonu da ben yaptım.",
+        en: "Camera-free virtual coworking rooms: users enter a themed room, sit at a desk with their avatar and work with a pomodoro timer. Room scenes are rendered with three.js, and a Spring Boot backend carries real-time room events over WebSocket. A four-person team project, live on Vercel. I built features such as rooms, invite codes, race mode, avatar saving and the GitHub commit bonus end to end, from the backend to the UI, and I did the integration that connects the frontend to the live backend."
       },
       tech: "React 19 · three.js · Spring Boot · PostgreSQL · WebSocket",
       github: "https://github.com/berkaycinar-dev/SameDesk",
+      commits: 290,
       demo: "https://samedesk.vercel.app"
     },
     {
@@ -109,7 +112,8 @@ window.SITE = {
         en: "The REST API behind Anchorly: it stores user accounts, tasks, routines and projects in PostgreSQL so data follows the user across devices. It includes Argon2id password hashing, short-lived JWTs with rotating refresh tokens, Zod validation and OpenAPI docs. Tested with Vitest."
       },
       tech: "Node.js · Express · PostgreSQL · Drizzle · Vitest",
-      github: "https://github.com/berkaycinar-dev/anchorly-api"
+      github: "https://github.com/berkaycinar-dev/anchorly-api",
+      commits: 65
     },
     {
       name: { tr: "Portfolyo Sitesi", en: "Portfolio Site" },
@@ -119,6 +123,7 @@ window.SITE = {
       },
       tech: "HTML5 · CSS3 · JavaScript",
       github: "https://github.com/berkaycinar-dev/portfolio-site",
+      commits: 29,
       demo: "https://www.berkaycinar.dev"
     },
     {
@@ -128,7 +133,8 @@ window.SITE = {
         en: "A Windows app that records active, idle and sleep states to a local database and produces daily/weekly reports. No data leaves the computer."
       },
       tech: "C# · WinForms · SQLite",
-      github: "https://github.com/berkaycinar-dev/Activity_Tracking_System"
+      github: "https://github.com/berkaycinar-dev/Activity_Tracking_System",
+      commits: 7
     },
     {
       name: { tr: "STDERP Tanıtım Sitesi", en: "STDERP Promotional Site" },
@@ -137,7 +143,8 @@ window.SITE = {
         en: "A static site promoting a defense-industry process tracking software, with Turkish and English documentation."
       },
       tech: "HTML5 · CSS3 · Bootstrap 5",
-      github: "https://github.com/berkaycinar-dev/STDERP"
+      github: "https://github.com/berkaycinar-dev/STDERP",
+      commits: 4
     },
     {
       name: "EDonusumDemo",
@@ -146,7 +153,8 @@ window.SITE = {
         en: "A desktop demo that creates e-Invoice, e-Archive and e-Waybill documents and generates UBL-TR-like XML (not an official e-document)."
       },
       tech: "C# · .NET 9 · WPF · SQL Server",
-      github: "https://github.com/berkaycinar-dev/EDonusumDemo"
+      github: "https://github.com/berkaycinar-dev/EDonusumDemo",
+      commits: 2
     },
     {
       name: "Tab Mixer",
@@ -155,7 +163,8 @@ window.SITE = {
         en: "A per-tab volume mixer extension for Chrome, Brave and Firefox: it lists the tabs playing audio and lets you boost or lower each tab's volume independently, mute it, or jump to it in one click. Built from a single codebase for both browser families with Manifest V3."
       },
       tech: "TypeScript · Preact · WXT · Manifest V3",
-      github: "https://github.com/berkaycinar-dev/tab-mixer"
+      github: "https://github.com/berkaycinar-dev/tab-mixer",
+      commits: 13
     },
     {
       name: "devbrain",
@@ -164,7 +173,8 @@ window.SITE = {
         en: "A project-focused second brain and control center for Claude Code: it learns your stack, decisions, taste and workflow from past projects with evidence, and applies them as defaults in new projects. Projects are managed from one folder; code stays in the project folder, memory stays in the brain. It includes hooks for a session-start context summary and memory-debt warnings, skills for setup, analysis and new projects, and a read-only audit script."
       },
       tech: "Node.js · Claude Code Hooks & Skills · Markdown",
-      github: "https://github.com/berkaycinar-dev/devbrain"
+      github: "https://github.com/berkaycinar-dev/devbrain",
+      commits: 8
     }
   ],
 
@@ -242,7 +252,7 @@ window.SITE = {
     { name: "Database Design and Basic SQL in PostgreSQL", issuer: "University of Michigan" },
     { name: { tr: "React ile Web Programcılığı", en: "Web Programming with React" }, issuer: "BTK Akademi" },
     { name: { tr: "Anthropic Claude Eğitimi", en: "Anthropic Claude Training" }, issuer: "BTK Akademi" },
-    { name: { tr: "Front-End Eğitimi Sertifikası", en: "Front-End Training Certificate" } },
+    { name: { tr: "Front-End Eğitimi Sertifikası", en: "Front-End Training Certificate" }, issuer: { tr: "OSTİM Teknik Üniversitesi", en: "OSTİM Technical University" } },
     { name: { tr: "Siber Güvenliğe Giriş", en: "Introduction to Cybersecurity" }, issuer: "Cisco" },
     { name: { tr: "Microsoft ile C# Temelleri", en: "C# Fundamentals with Microsoft" }, issuer: "freeCodeCamp" }
   ]

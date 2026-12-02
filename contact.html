@@ -9,10 +9,15 @@
 <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="canonical" href="https://www.berkaycinar.dev/contact">
+<link rel="alternate" hreflang="tr" href="https://www.berkaycinar.dev/contact">
+<link rel="alternate" hreflang="en" href="https://www.berkaycinar.dev/contact?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://www.berkaycinar.dev/contact">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Berkay Çınar">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="İletişim — Berkay Çınar">
-<meta property="og:description" content="Berkay Çınar — Yazılım Mühendisliği öğrencisi. Projeler, deneyim ve haftalık blog.">
+<meta property="og:description" content="Berkay Çınar'a e-posta, GitHub, LinkedIn ya da Instagram üzerinden ulaşın veya CV'sine göz atın.">
 <meta property="og:image" content="https://www.berkaycinar.dev/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,27 +26,27 @@
 <meta name="twitter:image" content="https://www.berkaycinar.dev/assets/og-image.png">
 <meta property="og:url" content="https://www.berkaycinar.dev/contact">
 <title>İletişim — Berkay Çınar</title>
-<meta name="description" content="Berkay Çınar — Yazılım Mühendisliği öğrencisi. İletişim.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Berkay Çınar'a e-posta, GitHub, LinkedIn ya da Instagram üzerinden ulaşın veya CV'sine göz atın.">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">İçeriğe geç</a>
 
 <header class="top"><div class="wrap row">
   <a class="logo" href="/"><i></i>Berkay Çınar</a>
   <nav aria-label='Ana menü'><a href="/">Ana Sayfa</a><a href="/about">Hakkımda</a><a href="/projects">Projeler</a><a href="/experience">Deneyim</a><a href="/skills">Beceriler</a><a href="/blog">Blog</a><a href="/contact" aria-current="page">İletişim</a></nav>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="main">
 
   <header class="phead"><span class="kicker">06 — İletişim</span><h1 class="page">Birlikte çalışalım.</h1></header>
   <section class="cgroup">
     <h2>İletişim</h2>
     <div class="btnrow">
       <a class="btn ghost big" href="mailto:berkaycnr6767@gmail.com"><span>E-posta</span><small>berkaycnr6767@gmail.com</small></a>
-      <a class="btn ghost big" href="assets/Berkay_Cinar_CV.pdf" target="_blank" rel="noopener"><span>CV</span><small>Berkay_Cinar_CV.pdf</small></a>
+      <a class="btn ghost big" href="/assets/Berkay_Cinar_CV.pdf" target="_blank" rel="noopener"><span>CV</span><small>Berkay_Cinar_CV.pdf</small></a>
     </div>
   </section>
   <section class="cgroup">
@@ -54,15 +59,8 @@
   </section>
 </main>
 <footer class="foot"><div class="wrap"><b>Berkay Çınar</b><span>Yazılım Mühendisliği Öğrencisi · Ankara</span><a href="mailto:berkaycnr6767@gmail.com">berkaycnr6767@gmail.com</a><span>© 2026</span></div></footer>
-<script src="content/posts.js"></script>
-<script src="content/data.js"></script>
-<script src="assets/js/i18n.js"></script>
-<script src="assets/js/theme.js"></script>
-<script src="assets/js/site.js"></script>
-<script src="assets/js/blog.js"></script>
-<script>
-(function(){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.06});
-document.querySelectorAll('.block,.proj,.exp,.post,.col').forEach(function(el){el.classList.add('rv');io.observe(el)})})();
-</script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/reveal.js" defer></script>
 </body>
 </html>
