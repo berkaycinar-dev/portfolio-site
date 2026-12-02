@@ -56,7 +56,8 @@ Listenin herhangi bir yerine ekleyin. Projeler `commits` alanına (GitHub commit
 ```js
     {
       name: "Proje Adı",
-      desc: { tr: "Ne yapıyor, kısaca.", en: "What it does, briefly." },
+      desc: { tr: "Ne yapıyor, kısaca.", en: "What it does, briefly." },     // tam açıklama (masaüstü, tablet)
+      summary: { tr: "Tek cümlelik özet.", en: "A one-sentence summary." },  // telefonda desc yerine görünür
       tech: "React · Vite · CSS",
       github: "https://github.com/berkaycinar-dev/project-repo",
       demo: "https://proje.vercel.app",   // canlı adres yoksa bu satırı silin
@@ -64,6 +65,7 @@ Listenin herhangi bir yerine ekleyin. Projeler `commits` alanına (GitHub commit
     },
 ```
 
+- `desc` ve `summary` birlikte yazılır: `desc` tam açıklamadır (masaüstü ve tablet), `summary` tek cümlelik kısa özettir (en fazla ~100 karakter) ve telefonda (640 px ve altı) `desc` yerine görünür. Masaüstü ve mobil açıklama ayrı tutulur; ekran okuyucu yalnızca görüneni okur. `summary` yoksa telefonda da `desc` gösterilir ve `node scripts/build-posts.mjs` konsola uyarı yazar.
 - `demo` yazarsanız "Canlı" rozeti ve "Canlı demo ↗" bağlantısı otomatik çıkar.
 - `featured: true` olan ilk proje ana sayfada gösterilir. Başka projeyi öne çıkaracaksanız eskisinden `featured` satırını silin.
 - Numaralar (01, 02 ...) otomatik verilir.

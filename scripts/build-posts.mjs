@@ -129,7 +129,9 @@ function projItem(p, i, h) {
   if (p.github) links += ext(p.github, "GitHub ↗");
   const badge = p.live || p.demo ? '<span class="badge">Canlı</span>' : "";
   return '<article class="proj"><span class="n">' + String(i + 1).padStart(2, "0") + "</span><div>" +
-    "<h" + h + ' class="ttl">' + tr(p.name) + badge + "</h" + h + "><p>" + tr(p.desc) + "</p>" +
+    "<h" + h + ' class="ttl">' + tr(p.name) + badge + "</h" + h + ">" +
+    (p.summary ? '<p class="desc-short">' + tr(p.summary) + "</p>" : "") +
+    '<p class="desc-full">' + tr(p.desc) + "</p>" +
     (p.tech ? '<span class="st">' + p.tech + "</span>" : "") +
     '</div><div class="links">' + links + "</div></article>";
 }
@@ -210,6 +212,14 @@ async function main() {
   let home = read("index.html");
   const facts = ((SITEDATA.profile && SITEDATA.profile.facts) || []).map((f) => "<dt>" + tr(f.label) + "</dt><dd>" + tr(f.value) + "</dd>").join("");
   const projects = sortedProjects(SITEDATA.projects || []);
+  /* every project needs a one-sentence summary for phones next to the full desc */
+  for (const p of projects) {
+    const s = p.summary;
+    if (!s || !tr(s) || (typeof s === "object" && !s.en)) {
+      console.warn("WARNING: project \"" + tr(p.name) + "\" has no summary" + (s && tr(s) ? " in English" : "") +
+        " (content/data.js); phones will show the full desc.");
+    }
+  }
   let fi = projects.findIndex((p) => p.featured);
   if (fi < 0) fi = 0;
   home = fillMarker(home, "facts", facts, "index.html");

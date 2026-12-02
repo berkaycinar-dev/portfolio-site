@@ -68,11 +68,14 @@ window.SITE = {
      To add a project, copy this template and paste it into the list.
      The site orders projects by their "commits" count (most first); this list
      order is only used for projects with the same count or no count.
-     "commits" is written by: node scripts/build-posts.mjs --github  (no API calls on the page):
+     "commits" is written by: node scripts/build-posts.mjs --github  (no API calls on the page)
+     Write both "desc" (full) and "summary" (one sentence, for phones); without a summary phones show
+     the full desc, and the build script warns about it:
 
      {
        name: "Project Name",
-       desc: { tr: "Ne yapıyor, kısaca.", en: "What it does, briefly." },
+       desc: { tr: "Ne yapıyor, kısaca.", en: "What it does, briefly." },   // full text, shown on desktop/tablet
+       summary: { tr: "Tek cümlelik özet.", en: "A one-sentence summary." },  // shown on phones instead of desc (~100 characters)
        tech: "React · Vite · CSS",
        github: "https://github.com/berkaycinar-dev/project-repo",
        demo: "https://project.vercel.app",   // delete this line if there is no live URL
@@ -87,6 +90,10 @@ window.SITE = {
         tr: "Görev ve alışkanlık takip uygulaması: tekrarlayan görevler, sürükle-bırak sıralama, aylık rutin tablosu, takvim, 6 tema ve Türkçe/İngilizce dil desteği. Vitest ile test edildi, Vercel'de yayında.",
         en: "A task and habit tracking app: recurring tasks, drag-and-drop ordering, a monthly routine table, a calendar, 6 themes and Turkish/English language support. Tested with Vitest and live on Vercel."
       },
+      summary: {
+        tr: "Tekrarlayan görevler, aylık rutin tablosu ve takvim içeren görev ve alışkanlık takip uygulaması.",
+        en: "A task and habit tracker with recurring tasks, a monthly routine table and a calendar."
+      },
       tech: "React 19 · Vite · CSS · Vitest",
       github: "https://github.com/berkaycinar-dev/Anchorly",
       commits: 261,
@@ -100,6 +107,10 @@ window.SITE = {
         tr: "Kamerasız sanal birlikte çalışma odaları: kullanıcı temalı bir odaya girer, avatarıyla bir masaya oturur ve pomodoro sayacıyla çalışır. Oda sahneleri three.js ile çiziliyor, Spring Boot backend'i WebSocket ile gerçek zamanlı oda olaylarını taşıyor. Dört kişilik ekip projesi, Vercel'de yayında. Odalar, davet kodu, yarış modu, avatar kaydetme ve GitHub commit bonusu gibi özellikleri backend'den arayüze uçtan uca geliştirdim; frontend'i canlı backend'e bağlayan entegrasyonu da ben yaptım.",
         en: "Camera-free virtual coworking rooms: users enter a themed room, sit at a desk with their avatar and work with a pomodoro timer. Room scenes are rendered with three.js, and a Spring Boot backend carries real-time room events over WebSocket. A four-person team project, live on Vercel. I built features such as rooms, invite codes, race mode, avatar saving and the GitHub commit bonus end to end, from the backend to the UI, and I did the integration that connects the frontend to the live backend."
       },
+      summary: {
+        tr: "three.js sahneli, pomodoro sayaçlı kamerasız sanal çalışma odaları; dört kişilik ekip projesi.",
+        en: "Camera-free virtual coworking rooms with three.js scenes and a pomodoro timer; a four-person team project."
+      },
       tech: "React 19 · three.js · Spring Boot · PostgreSQL · WebSocket",
       github: "https://github.com/berkaycinar-dev/SameDesk",
       commits: 290,
@@ -111,6 +122,10 @@ window.SITE = {
         tr: "Anchorly'nin arkasındaki REST API: kullanıcı hesaplarını, görevleri, rutinleri ve projeleri PostgreSQL'de saklar, böylece veriler cihazlar arasında taşınır. Argon2id ile şifreleme, kısa ömürlü JWT ve yenilenen refresh token, Zod ile doğrulama ve OpenAPI belgeleri içerir. Vitest ile test edildi.",
         en: "The REST API behind Anchorly: it stores user accounts, tasks, routines and projects in PostgreSQL so data follows the user across devices. It includes Argon2id password hashing, short-lived JWTs with rotating refresh tokens, Zod validation and OpenAPI docs. Tested with Vitest."
       },
+      summary: {
+        tr: "Anchorly'nin verilerini PostgreSQL'de saklayıp cihazlar arasında taşıyan REST API.",
+        en: "The REST API that stores Anchorly's data in PostgreSQL so it follows the user across devices."
+      },
       tech: "Node.js · Express · PostgreSQL · Drizzle · Vitest",
       github: "https://github.com/berkaycinar-dev/anchorly-api",
       commits: 65
@@ -120,6 +135,10 @@ window.SITE = {
       desc: {
         tr: "Bu kişisel portfolyo sitesi: çok sayfalı yapı, haftalık blog, Türkçe/İngilizce dil desteği, açık/karanlık tema ve telefon-tablet uyumlu tasarım. Saf HTML, CSS ve JavaScript ile yazıldı, Vercel'de yayında.",
         en: "This personal portfolio site: multi-page structure, weekly blog, Turkish/English language support, light/dark theme and a phone and tablet friendly design. Written in plain HTML, CSS and JavaScript, live on Vercel."
+      },
+      summary: {
+        tr: "Bu site: blog, Türkçe/İngilizce dil desteği ve açık/karanlık tema; saf HTML, CSS ve JavaScript ile yazıldı.",
+        en: "This site: a blog, Turkish/English support and light/dark themes, in plain HTML, CSS and JavaScript."
       },
       tech: "HTML5 · CSS3 · JavaScript",
       github: "https://github.com/berkaycinar-dev/portfolio-site",
@@ -132,6 +151,10 @@ window.SITE = {
         tr: "Aktif, boşta ve uyku durumlarını yerel veri tabanına kaydeden, günlük/haftalık rapor üreten Windows uygulaması. Veri dışarı gönderilmez.",
         en: "A Windows app that records active, idle and sleep states to a local database and produces daily/weekly reports. No data leaves the computer."
       },
+      summary: {
+        tr: "Aktif, boşta ve uyku sürelerini yerelde kaydedip rapor üreten Windows uygulaması.",
+        en: "A Windows app that logs active, idle and sleep time locally and produces reports."
+      },
       tech: "C# · WinForms · SQLite",
       github: "https://github.com/berkaycinar-dev/Activity_Tracking_System",
       commits: 7
@@ -141,6 +164,10 @@ window.SITE = {
       desc: {
         tr: "Savunma sanayii süreç takip yazılımını tanıtan, Türkçe ve İngilizce dokümantasyonlu statik site.",
         en: "A static site promoting a defense-industry process tracking software, with Turkish and English documentation."
+      },
+      summary: {
+        tr: "Savunma sanayii süreç takip yazılımı için Türkçe/İngilizce dokümantasyonlu tanıtım sitesi.",
+        en: "A promotional site with Turkish/English docs for a defense-industry process tracking software."
       },
       tech: "HTML5 · CSS3 · Bootstrap 5",
       github: "https://github.com/berkaycinar-dev/STDERP",
@@ -152,6 +179,10 @@ window.SITE = {
         tr: "e-Fatura, e-Arşiv ve e-İrsaliye belgelerini oluşturup UBL-TR benzeri XML üreten masaüstü demosu (resmi e-belge değildir).",
         en: "A desktop demo that creates e-Invoice, e-Archive and e-Waybill documents and generates UBL-TR-like XML (not an official e-document)."
       },
+      summary: {
+        tr: "e-Fatura, e-Arşiv ve e-İrsaliye için UBL-TR benzeri XML üreten masaüstü demosu.",
+        en: "A desktop demo that generates UBL-TR-like XML for e-Invoice, e-Archive and e-Waybill."
+      },
       tech: "C# · .NET 9 · WPF · SQL Server",
       github: "https://github.com/berkaycinar-dev/EDonusumDemo",
       commits: 2
@@ -162,6 +193,10 @@ window.SITE = {
         tr: "Chrome, Brave ve Firefox için sekmeler arası ses mikseri eklentisi: ses çıkaran sekmeleri tek listede gösterir, her sekmenin sesini ayrı ayrı yükseltip alçaltmayı, susturmayı ve sekmeye tek tıkla geçmeyi sağlar. Tek kod tabanından Manifest V3 ile iki tarayıcı ailesi için derlenir.",
         en: "A per-tab volume mixer extension for Chrome, Brave and Firefox: it lists the tabs playing audio and lets you boost or lower each tab's volume independently, mute it, or jump to it in one click. Built from a single codebase for both browser families with Manifest V3."
       },
+      summary: {
+        tr: "Ses çıkaran her sekmenin sesini ayrı ayarlamayı sağlayan Chrome, Brave ve Firefox eklentisi.",
+        en: "A Chrome, Brave and Firefox extension that sets the volume of each audio-playing tab separately."
+      },
       tech: "TypeScript · Preact · WXT · Manifest V3",
       github: "https://github.com/berkaycinar-dev/tab-mixer",
       commits: 13
@@ -171,6 +206,10 @@ window.SITE = {
       desc: {
         tr: "Claude Code için proje odaklı ikinci beyin ve kontrol merkezi: geçmiş projelerden stack'i, kararları, zevki ve çalışma akışını kanıtıyla öğrenir, yeni projelerde bunları varsayılan olarak uygular. Projeler tek klasörden yönetilir; kod proje klasöründe, hafıza beyinde kalır. Oturum başı bağlam özeti ve hafıza borcu uyarısı veren hook'lar, kurulum/analiz/yeni proje skill'leri ve salt okunur bir denetim betiği içerir.",
         en: "A project-focused second brain and control center for Claude Code: it learns your stack, decisions, taste and workflow from past projects with evidence, and applies them as defaults in new projects. Projects are managed from one folder; code stays in the project folder, memory stays in the brain. It includes hooks for a session-start context summary and memory-debt warnings, skills for setup, analysis and new projects, and a read-only audit script."
+      },
+      summary: {
+        tr: "Claude Code için ikinci beyin: geçmiş projelerden stack'i ve kararları öğrenip yeni projelerde uygular.",
+        en: "A second brain for Claude Code that learns stack and decisions from past projects and makes them defaults."
       },
       tech: "Node.js · Claude Code Hooks & Skills · Markdown",
       github: "https://github.com/berkaycinar-dev/devbrain",

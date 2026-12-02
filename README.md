@@ -58,6 +58,15 @@ Betik bağımlılıksızdır (Node 18+) ve şunları yapar:
 
 Çıkan dosyaları commit edin. Eski `/post?s=<slug>` adresleri `vercel.json` ile yeni sayfaya yönlenir.
 
+## Yeni proje ekleyince
+
+Proje `content/data.js` içindeki `projects` listesine eklenir. Her projenin iki açıklaması vardır ve ikisi birlikte yazılır:
+
+- `desc: { tr, en }`: tam açıklama, masaüstü ve tablette görünür
+- `summary: { tr, en }`: tek cümlelik kısa özet (~100 karakter), telefonda (640 px ve altı) `desc` yerine görünür
+
+`summary` yoksa telefonda da tam açıklama gösterilir ve `node scripts/build-posts.mjs` konsola uyarı yazar. Ayrıntı: [docs/GUIDE.md](docs/GUIDE.md).
+
 ## Klasör yapısı
 
 ```

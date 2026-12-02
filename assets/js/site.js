@@ -26,6 +26,14 @@
     return '<a class="lnk" href="' + url + '" target="_blank" rel="noopener">' + label + "</a>";
   };
 
+  /* two descriptions: the full one for desktop/tablet and a one-sentence summary for phones.
+     CSS (style.css, max-width 640px) shows only one of them, the other gets display:none so screen
+     readers do not read both. Without a summary the full text is shown everywhere. */
+  function desc(p) {
+    return (p.summary ? '<p class="desc-short">' + t(p.summary) + "</p>" : "") +
+      '<p class="desc-full">' + t(p.desc) + "</p>";
+  }
+
   /* h: heading level of the card title (2 under the page title, 3 under a section heading) */
   function projItem(p, i, h) {
     h = h || 2;
@@ -34,7 +42,7 @@
     if (p.github) links += ext(p.github, UI[lang()].github);
     var badge = p.live || p.demo ? '<span class="badge">' + UI[lang()].live + "</span>" : "";
     return '<article class="proj"><span class="n">' + String(i + 1).padStart(2, "0") + "</span><div>" +
-      "<h" + h + ' class="ttl">' + t(p.name) + badge + "</h" + h + "><p>" + t(p.desc) + "</p>" +
+      "<h" + h + ' class="ttl">' + t(p.name) + badge + "</h" + h + ">" + desc(p) +
       (p.tech ? '<span class="st">' + p.tech + "</span>" : "") +
       "</div><div class=\"links\">" + links + "</div></article>";
   }
