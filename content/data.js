@@ -156,6 +156,15 @@ window.SITE = {
       },
       tech: "TypeScript · Preact · WXT · Manifest V3",
       github: "https://github.com/berkaycinar-dev/tab-mixer"
+    },
+    {
+      name: "devbrain",
+      desc: {
+        tr: "Claude Code için proje odaklı ikinci beyin ve kontrol merkezi: geçmiş projelerden stack'i, kararları, zevki ve çalışma akışını kanıtıyla öğrenir, yeni projelerde bunları varsayılan olarak uygular. Projeler tek klasörden yönetilir; kod proje klasöründe, hafıza beyinde kalır. Oturum başı bağlam özeti ve hafıza borcu uyarısı veren hook'lar, kurulum/analiz/yeni proje skill'leri ve salt okunur bir denetim betiği içerir.",
+        en: "A project-focused second brain and control center for Claude Code: it learns your stack, decisions, taste and workflow from past projects with evidence, and applies them as defaults in new projects. Projects are managed from one folder; code stays in the project folder, memory stays in the brain. It includes hooks for a session-start context summary and memory-debt warnings, skills for setup, analysis and new projects, and a read-only audit script."
+      },
+      tech: "Node.js · Claude Code Hooks & Skills · Markdown",
+      github: "https://github.com/berkaycinar-dev/devbrain"
     }
   ],
 
