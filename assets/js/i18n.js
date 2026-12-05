@@ -16,8 +16,8 @@
 
     /* home page */
     "Yazılım Mühendisliği Öğrencisi": "Software Engineering Student",
-    "Arayüzleri düzenli, anlaşılır ve canlıda çalışır hâle getiren; front-end odaklı, full-stack yönünde ilerleyen bir geliştirici adayı.":
-      "An aspiring developer, front-end focused and moving toward full-stack, who turns interfaces into tidy, clear products that run live.",
+    "Fikirleri arayüzden API'ye ve veritabanına kadar uçtan uca geliştirip canlıya alan, full-stack web alanında ilerleyen bir geliştirici adayı.":
+      "An aspiring full-stack developer who builds ideas end to end, from the interface to the API and the database, and ships them live.",
     "Projelere göz at": "Browse projects", "Blog'u oku": "Read the blog", "CV'ye göz at": "View CV",
     "Son yazı": "Latest post", "Tüm yazılar →": "All posts →",
     "Öne çıkan": "Featured", "Öne çıkan proje": "A featured project", "Tüm projeler →": "All projects →",
