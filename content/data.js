@@ -131,6 +131,20 @@ window.SITE = {
       commits: 65
     },
     {
+      name: "Anchorly MCP",
+      desc: {
+        tr: "Claude Code'u ve diğer MCP istemcilerini Anchorly hesabına bağlayan MCP sunucusu: görevleri ve adımlarını okuyup ekler, düzenler, tamamlar; projeleri, günlük rutinleri ve takvimi okur. Kapsamlı ve iptal edilebilir kişisel erişim token'ıyla çalışır, tekrarlayan görev serilerini uygulamayla aynı şekilde üretir ve her girdiyi Zod ile doğrular. Tek satırla npx ile kurulur, Vitest ile test edildi.",
+        en: "An MCP server that connects Claude Code and other MCP clients to an Anchorly account: it reads, adds, edits and completes tasks and their steps, and reads projects, daily routines and the calendar. It works with a scoped, revocable personal access token, creates repeating task series the same way the app does and validates every input with Zod. Installs in one line with npx, tested with Vitest."
+      },
+      summary: {
+        tr: "Claude Code'un Anchorly görevlerini okuyup yönetmesini sağlayan MCP sunucusu.",
+        en: "An MCP server that lets Claude Code read and manage Anchorly tasks."
+      },
+      tech: "Node.js · MCP SDK · Zod · Vitest",
+      github: "https://github.com/berkaycinar-dev/anchorly-mcp",
+      commits: 8
+    },
+    {
       name: { tr: "Portfolyo Sitesi", en: "Portfolio Site" },
       desc: {
         tr: "Bu kişisel portfolyo sitesi: çok sayfalı yapı, haftalık blog, Türkçe/İngilizce dil desteği, açık/karanlık tema ve telefon-tablet uyumlu tasarım. Saf HTML, CSS ve JavaScript ile yazıldı, Vercel'de yayında.",
