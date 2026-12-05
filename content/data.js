@@ -31,7 +31,7 @@ window.SITE = {
       { label: { tr: "Okul", en: "School" },
         value: { tr: "OSTİM Teknik Üniversitesi · GNO 3.84", en: "OSTİM Technical University · GPA 3.84" } },
       { label: { tr: "Odak", en: "Focus" },
-        value: { tr: "React, Front-end, Veritabanı, AI destekli geliştirme", en: "React, Front-end, Databases, AI-assisted development" } },
+        value: { tr: "Full-stack web (React, Node.js/Express, Spring Boot), AI destekli geliştirme", en: "Full-stack web (React, Node.js/Express, Spring Boot), AI-assisted development" } },
       { label: { tr: "Konum", en: "Location" }, value: "Ankara / Etimesgut" },
       { label: { tr: "Diller", en: "Languages" },
         value: { tr: "Türkçe · İngilizce B1+", en: "Turkish · English B1+" } }
@@ -40,14 +40,14 @@ window.SITE = {
     // Paragraphs on the About page
     about: {
       tr: [
-        "OSTİM Teknik Üniversitesi'nde Yazılım Mühendisliği okuyan, front-end odaklı ve full-stack yönünde ilerleyen bir geliştirici adayıyım.",
-        "HTML, CSS, JavaScript ve React ile canlıda yayınlanan uygulamalar geliştiriyorum; staj ve kişisel projelerle deneyim kazanıyorum.",
-        "Veritabanı ve yapay zekâ destekli geliştirme gibi konularda kendimi sürekli geliştiriyorum."
+        "OSTİM Teknik Üniversitesi'nde Yazılım Mühendisliği okuyan, full-stack web alanında ilerleyen bir geliştirici adayıyım.",
+        "React ve Node.js/Express ile tek başıma geliştirip canlıya aldığım bir web uygulamam ve 4 kişilik bir ekip projesinde Spring Boot ile uçtan uca özellik geliştirme deneyimim var; 2026 yazında HETABİL Yazılım'da staj yaptım.",
+        "Yapay zekâ destekli geliştirme ve MCP entegrasyonları üzerine çalışıyorum."
       ],
       en: [
-        "I am an aspiring developer studying Software Engineering at OSTİM Technical University, focused on front-end and moving toward full-stack.",
-        "I build applications that go live with HTML, CSS, JavaScript and React, and I gain experience through internships and personal projects.",
-        "I keep improving myself in areas such as databases and AI-assisted development."
+        "I am an aspiring developer studying Software Engineering at OSTİM Technical University, growing in full-stack web development.",
+        "I built and shipped a web app on my own with React and Node.js/Express, and delivered end-to-end features with Spring Boot in a four-person team project; I interned at HETABİL Software in summer 2026.",
+        "I work on AI-assisted development and MCP integrations."
       ]
     },
 
