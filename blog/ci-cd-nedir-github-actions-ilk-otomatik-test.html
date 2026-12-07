@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://www.berkaycinar.dev/blog/ci-cd-nedir-github-actions-ilk-otomatik-test">
+<link rel="alternate" hreflang="tr" href="https://www.berkaycinar.dev/blog/ci-cd-nedir-github-actions-ilk-otomatik-test">
+<link rel="alternate" hreflang="en" href="https://www.berkaycinar.dev/blog/ci-cd-nedir-github-actions-ilk-otomatik-test?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://www.berkaycinar.dev/blog/ci-cd-nedir-github-actions-ilk-otomatik-test">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="og:site_name" content="Berkay Çınar">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="CI/CD nedir? GitHub Actions ile ilk otomatik testini kur">
+<meta property="og:description" content="Testlerin var ama çalıştırmayı hep unutuyorsan bu yazı senin için. CI'ın ne olduğunu, GitHub Actions'ın dört parçasını ve her push'ta testleri çalıştıran kısa bir workflow'u adım adım kuruyoruz.">
+<meta property="og:image" content="https://www.berkaycinar.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Berkay Çınar — Yazılım Mühendisliği Öğrencisi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.berkaycinar.dev/assets/og-image.png">
+<meta property="og:url" content="https://www.berkaycinar.dev/blog/ci-cd-nedir-github-actions-ilk-otomatik-test">
+<title>CI/CD nedir? GitHub Actions ile ilk otomatik testini kur — Berkay Çınar</title>
+<meta name="description" content="Testlerin var ama çalıştırmayı hep unutuyorsan bu yazı senin için. CI'ın ne olduğunu, GitHub Actions'ın dört parçasını ve her push'ta testleri çalıştıran kısa bir workflow'u adım adım kuruyoruz.">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="top"><div class="wrap row">
+  <a class="logo" href="/"><i></i>Berkay Çınar</a>
+  <nav aria-label='Ana menü'><a href="/">Ana Sayfa</a><a href="/about">Hakkımda</a><a href="/projects">Projeler</a><a href="/experience">Deneyim</a><a href="/skills">Beceriler</a><a href="/blog" aria-current="page">Blog</a><a href="/contact">İletişim</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<article id="post" class="article" data-slug="ci-cd-nedir-github-actions-ilk-otomatik-test" data-dyn><div class="meta"><span>Hafta 3</span><span>7 Aralık 2026</span><span>DevOps</span></div><h1 class="page">CI/CD nedir? GitHub Actions ile ilk otomatik testini kur</h1><div class="prose">
+      <p>Grup projesi, teslime iki gün var. Biri main'e "küçük bir düzeltme" atıyor, sabah projeyi açan herkes kırık bir uygulamayla karşılaşıyor. Testler aslında var, sadece kimse çalıştırmayı hatırlamamış. CI tam olarak bu "hatırlama" işini insandan alıp bir makineye veriyor.</p>
+      <h2>CI ve CD tek cümlede</h2>
+      <p>GitHub'ın kendi tanımıyla sürekli entegrasyon (continuous integration, CI), kodu sık sık ortak bir repoya göndermeyi gerektiren bir pratik. İşin otomatik kısmı da şu: her gönderimde kod derleniyor ve testler çalışıyor. Sık göndermenin faydası basit. Hata erken yakalanıyor ve bozan şeyi ararken bakman gereken kod az oluyor.</p>
+      <p>CD ise genelde sürekli dağıtım (continuous deployment) demek: güncellemeleri otomasyonla yayına almak. İkisi genelde birlikte anılıyor ama bu yazıda yalnız CI tarafına bakacağız. Sebebini yorum kısmında söyleyeceğim.</p>
+      <h2>GitHub Actions'ın dört parçası</h2>
+      <p>GitHub Actions, GitHub'ın içindeki CI/CD platformu. Kavramları ilk bakışta çok gibi duruyor ama aslında dört parça var:</p>
+      <ul>
+        <li><strong>Event (tetikleyici):</strong> Workflow'u başlatan olay. Bir push, açılan bir pull request ya da zamanlanmış bir saat olabilir.</li>
+        <li><strong>Workflow:</strong> Ne olacağını anlatan YAML dosyası. Reponun <code>.github/workflows/</code> klasöründe durur, uzantısı <code>.yml</code> ya da <code>.yaml</code> olur.</li>
+        <li><strong>Job:</strong> Aynı makinede sırayla çalışan adımlar (step) kümesi. Her step ya bir shell komutu ya da hazır bir action. Action, başkasının yazdığı tekrar kullanılabilir bir parça; "repoyu indir", "Node kur" gibi.</li>
+        <li><strong>Runner:</strong> İşi çalıştıran makine. GitHub'ın Ubuntu, Windows ve macOS makineleri var ve her çalışma temiz, sıfırdan hazırlanmış bir sanal makinede başlıyor.</li>
+      </ul>
+      <p>Son madde önemli. Senin bilgisayarında yıllardır duran global paketler, unutulmuş ortam değişkenleri orada yok. "Bende çalışıyordu" cümlesinin panzehiri biraz da bu.</p>
+      <figure><img src="/assets/blog/ci-cd-nedir-github-actions-ilk-otomatik-test/ci-akisi.svg" alt="Soldaki siyah kareden çıkan tek bir ok, siyah gölgeli beyaz bir makine kutusuna girer; kutunun içinde kısa çizgilerle bağlanmış dört blok soldan sağa sıralanır, kutudan çıkan ok sağdaki karede siyah bir onay işaretine varır." loading="lazy"></figure>
+      <h2>İlk workflow: her push'ta npm test</h2>
+      <p>Elimizde küçük bir Node projesi olsun. Ek paket kurmamak için Node'un kendi test aracını (<code>node:test</code>) kullanıyorum:</p>
+      <pre><code>// topla.js
+function topla(a, b) {
+  return a + b;
+}
+
+module.exports = { topla };</code></pre>
+      <pre><code>// topla.test.js
+const test = require('node:test');
+const assert = require('node:assert');
+const { topla } = require('./topla');
+
+test('2 + 3 = 5', () =&gt; {
+  assert.strictEqual(topla(2, 3), 5);
+});</code></pre>
+      <p><code>package.json</code> içinde test komutu tek satır: <code>"test": "node --test"</code>. <code>node --test</code> argümansız çalışınca <code>*.test.js</code> gibi adlara uyan dosyaları kendisi bulup çalıştırıyor. Bir kere <code>npm install</code> dersen <code>package-lock.json</code> da oluşuyor. Bu dosyayı da repoya ekle, birazdan neden gerektiğini göreceğiz.</p>
+      <p>Şimdi asıl dosya, <code>.github/workflows/test.yml</code>:</p>
+      <pre><code>name: Testler
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test</code></pre>
+      <p>Satır satır okursak: <code>on</code>, main'e her push'ta ve her pull request'te çalış diyor. <code>runs-on</code>, işi bir Ubuntu makinesine veriyor. <code>actions/checkout</code> repoyu o makineye indiriyor, <code>actions/setup-node</code> Node 24'ü kuruyor. <code>npm ci</code> bağımlılıkları lock dosyasından kuruyor, <code>npm test</code> de testleri çalıştırıyor. Dosyayı commit'leyip push'ladığın an ilk çalışma başlıyor; sonucu reponun <strong>Actions</strong> sekmesinde görüyorsun.</p>
+      <h2>Test kırılınca ne oluyor?</h2>
+      <p>Birisi <code>a + b</code> yerine yanlışlıkla <code>a - b</code> yazsın. <code>node --test</code>, bir test başarısız olunca 1 çıkış koduyla bitiyor. GitHub için de kural net: 0 başarı, sıfırdan farklı her kod başarısızlık. O step kırmızıya dönüyor, arkasından gelen adımlar atlanıyor ve sonuç pull request'in içinde görünüyor. Repo ayarlarında branch koruması açıp "status check'ler geçmeden merge yok" dersen, kırık kod pull request'le main'e giremiyor bile.</p>
+      <figure><img src="/assets/blog/ci-cd-nedir-github-actions-ilk-otomatik-test/kirilan-adim.svg" alt="Üst üste iki şerit: üstteki şeritte dört bej blok sırayla dizilir ve sondaki karede siyah bir onay işareti vardır; alttaki şeritte ilk iki blok bej, üçüncü blok kırmızı, dördüncü blok soluk ve kesikli çerçevelidir, sondaki karede siyah bir çarpı vardır." loading="lazy"></figure>
+      <h2>Yorum: yeşil tik neyi kanıtlar, neyi kanıtlamaz</h2>
+      <p>Bence bu konuda en çok gözden kaçan şey şu: <strong>CI, testlerin kadar iyidir.</strong> Test yazmadan kurduğun bir workflow'daki yeşil tik yalnızca "proje temiz bir makinede kurulabildi" der. Bu da bir şeydir, ama "kod doğru çalışıyor" demek değildir. O yüzden ilk workflow'unu kurarken bir tane bile olsa gerçek bir test yazmanı öneririm. Yukarıdaki üç satırlık test bile kırmızı çarpıyı görmen için yeter.</p>
+      <p>İkinci tuzak <code>npm install</code> ile <code>npm ci</code> farkı. <code>npm ci</code> tam olarak otomatik ortamlar için yapılmış. Lock dosyası olmadan çalışmıyor, lock ile <code>package.json</code> uyuşmazsa lock'u sessizce güncellemek yerine hatayla duruyor; ne <code>package.json</code>'a ne de lock dosyasına yazıyor. CI'da istediğin davranış da bu: her seferinde aynı sürümler. Lock dosyasını <code>.gitignore</code>'a atan projelerde bu kapı baştan kapanıyor.</p>
+      <p>Üçüncüsü sürümler. GitHub, action sürümünü belirtmeyi "şiddetle" öneriyor; en güvenlisi de yayımlanmış sürümün commit SHA'sı. Öğrenci projesinde <code>@v7</code> gibi bir majör etiket bana kalırsa makul bir denge. Ama bunu bilerek seç, çünkü belgeler bile geride kalabiliyor: 7 Aralık 2026 itibarıyla GitHub'ın Node.js rehberindeki örnek hâlâ <code>checkout@v6</code> ve ömrü Nisan 2026'da dolan Node 20 ile duruyor, checkout ise v7'ye geçmiş durumda. Kopyala-yapıştırdan önce action'ın kendi deposuna bakmak iyi bir alışkanlık. Aynı sebeple <code>node-version</code> satırını da boş bırakma; setup-node'un kendi belgesi de sürümü her zaman yazmanı öneriyor.</p>
+      <p>CD tarafına gelince: otomatik deploy cazip, "push'la, site güncellensin" kim istemez. Ama sıralama önemli. Kırık kodu yakalayan bir kapın yoksa, CD kırık kodu da aynı hızla yayına taşır. Önce CI, sonra CD.</p>
+      <p>Karşı görüşü de hakkıyla söyleyeyim. Tek kişilik, iki dosyalık bir proje için pipeline kurmak gereksiz tören gibi gelebilir ve bu bazen doğru. Bir de baştan bilmekte fayda olan kenar durumlar var. Biri repoyu kendi hesabına kopyalayıp (fork) oradan pull request açtığında, gizli anahtarların (secret; <code>GITHUB_TOKEN</code> dışında) runner'a verilmiyor. setup-node da yüksek yetkili ya da hassas bilgiye erişen workflow'larda, önbellek gerekmiyorsa otomatik önbelleği kapatmayı öneriyor. Bunlar bilmen gereken ayrıntılar, korkman gereken şeyler değil. Public repoda standart runner'lar ücretsiz olduğu için de "maliyet" bahanesi pek kalmıyor.</p>
+      <p>Bir sonraki projende ilk commit'lerden birinde bu dosyayı ekle. Kırmızı çarpıyı ilk gördüğünde moralin bozulmasın: o çarpı birinin sabahını kurtarmış oluyor.</p>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://docs.github.com/en/actions/get-started/understand-github-actions" target="_blank" rel="noopener">GitHub Docs: Understanding GitHub Actions</a></li>
+        <li><a href="https://docs.github.com/en/actions/get-started/continuous-integration" target="_blank" rel="noopener">GitHub Docs: Continuous integration</a></li>
+        <li><a href="https://docs.github.com/en/actions/get-started/continuous-deployment" target="_blank" rel="noopener">GitHub Docs: Continuous deployment</a></li>
+        <li><a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs" target="_blank" rel="noopener">GitHub Docs: Building and testing Node.js</a></li>
+        <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" target="_blank" rel="noopener">GitHub Docs: Workflow syntax for GitHub Actions</a></li>
+        <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener">GitHub Docs: Events that trigger workflows</a></li>
+        <li><a href="https://docs.github.com/en/actions/get-started/quickstart" target="_blank" rel="noopener">GitHub Docs: Quickstart for GitHub Actions</a></li>
+        <li><a href="https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes" target="_blank" rel="noopener">GitHub Docs: Setting exit codes for actions</a></li>
+        <li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches" target="_blank" rel="noopener">GitHub Docs: About protected branches</a></li>
+        <li><a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs: Billing and usage</a></li>
+        <li><a href="https://github.com/actions/checkout" target="_blank" rel="noopener">actions/checkout</a></li>
+        <li><a href="https://github.com/actions/setup-node" target="_blank" rel="noopener">actions/setup-node</a></li>
+        <li><a href="https://docs.npmjs.com/cli/v11/commands/npm-ci" target="_blank" rel="noopener">npm Docs: npm ci</a></li>
+        <li><a href="https://nodejs.org/api/test.html" target="_blank" rel="noopener">Node.js Docs: Test runner</a></li>
+        <li><a href="https://github.com/nodejs/Release" target="_blank" rel="noopener">Node.js Release schedule</a></li>
+      </ul>
+    </div><nav class="pn"><a href="/blog/cors-hatasi-engelleyen-tarayici"><small>← Önceki yazı</small>CORS hatası: engelleyen sunucu değil, tarayıcı</a><span></span></nav><p><a class="more" href="/blog">← Tüm yazılar</a></p></article>
+</main>
+<footer class="foot"><div class="wrap"><b>Berkay Çınar</b><span>Yazılım Mühendisliği Öğrencisi · Ankara</span><a href="mailto:berkaycnr6767@gmail.com">berkaycnr6767@gmail.com</a><span>© 2026</span></div></footer>
+<script src="/content/posts.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/blog.js" defer></script>
+<script src="/assets/js/reveal.js" defer></script>
+</body>
+</html>

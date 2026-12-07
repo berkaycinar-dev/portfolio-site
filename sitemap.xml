@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.berkaycinar.dev/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://www.berkaycinar.dev/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.berkaycinar.dev/about</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://www.berkaycinar.dev/projects</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://www.berkaycinar.dev/experience</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://www.berkaycinar.dev/skills</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://www.berkaycinar.dev/blog</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.berkaycinar.dev/blog</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.berkaycinar.dev/contact</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://www.berkaycinar.dev/blog/ci-cd-nedir-github-actions-ilk-otomatik-test</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.berkaycinar.dev/blog/cors-hatasi-engelleyen-tarayici</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://www.berkaycinar.dev/blog/rag-kutuphane-degil-fikir</loc><lastmod>2026-11-22</lastmod></url>
 </urlset>

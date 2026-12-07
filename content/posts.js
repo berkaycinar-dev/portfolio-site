@@ -20,6 +20,179 @@
 */
 window.POSTS = [
   {
+    slug: "ci-cd-nedir-github-actions-ilk-otomatik-test",
+    issue: 3,
+    date: "2026-12-07",
+    tag: "DevOps",
+    title: "CI/CD nedir? GitHub Actions ile ilk otomatik testini kur",
+    summary: "Testlerin var ama çalıştırmayı hep unutuyorsan bu yazı senin için. CI'ın ne olduğunu, GitHub Actions'ın dört parçasını ve her push'ta testleri çalıştıran kısa bir workflow'u adım adım kuruyoruz.",
+    body: `
+      <p>Grup projesi, teslime iki gün var. Biri main'e "küçük bir düzeltme" atıyor, sabah projeyi açan herkes kırık bir uygulamayla karşılaşıyor. Testler aslında var, sadece kimse çalıştırmayı hatırlamamış. CI tam olarak bu "hatırlama" işini insandan alıp bir makineye veriyor.</p>
+      <h2>CI ve CD tek cümlede</h2>
+      <p>GitHub'ın kendi tanımıyla sürekli entegrasyon (continuous integration, CI), kodu sık sık ortak bir repoya göndermeyi gerektiren bir pratik. İşin otomatik kısmı da şu: her gönderimde kod derleniyor ve testler çalışıyor. Sık göndermenin faydası basit. Hata erken yakalanıyor ve bozan şeyi ararken bakman gereken kod az oluyor.</p>
+      <p>CD ise genelde sürekli dağıtım (continuous deployment) demek: güncellemeleri otomasyonla yayına almak. İkisi genelde birlikte anılıyor ama bu yazıda yalnız CI tarafına bakacağız. Sebebini yorum kısmında söyleyeceğim.</p>
+      <h2>GitHub Actions'ın dört parçası</h2>
+      <p>GitHub Actions, GitHub'ın içindeki CI/CD platformu. Kavramları ilk bakışta çok gibi duruyor ama aslında dört parça var:</p>
+      <ul>
+        <li><strong>Event (tetikleyici):</strong> Workflow'u başlatan olay. Bir push, açılan bir pull request ya da zamanlanmış bir saat olabilir.</li>
+        <li><strong>Workflow:</strong> Ne olacağını anlatan YAML dosyası. Reponun <code>.github/workflows/</code> klasöründe durur, uzantısı <code>.yml</code> ya da <code>.yaml</code> olur.</li>
+        <li><strong>Job:</strong> Aynı makinede sırayla çalışan adımlar (step) kümesi. Her step ya bir shell komutu ya da hazır bir action. Action, başkasının yazdığı tekrar kullanılabilir bir parça; "repoyu indir", "Node kur" gibi.</li>
+        <li><strong>Runner:</strong> İşi çalıştıran makine. GitHub'ın Ubuntu, Windows ve macOS makineleri var ve her çalışma temiz, sıfırdan hazırlanmış bir sanal makinede başlıyor.</li>
+      </ul>
+      <p>Son madde önemli. Senin bilgisayarında yıllardır duran global paketler, unutulmuş ortam değişkenleri orada yok. "Bende çalışıyordu" cümlesinin panzehiri biraz da bu.</p>
+      <figure><img src="/assets/blog/ci-cd-nedir-github-actions-ilk-otomatik-test/ci-akisi.svg" alt="Soldaki siyah kareden çıkan tek bir ok, siyah gölgeli beyaz bir makine kutusuna girer; kutunun içinde kısa çizgilerle bağlanmış dört blok soldan sağa sıralanır, kutudan çıkan ok sağdaki karede siyah bir onay işaretine varır." loading="lazy"></figure>
+      <h2>İlk workflow: her push'ta npm test</h2>
+      <p>Elimizde küçük bir Node projesi olsun. Ek paket kurmamak için Node'un kendi test aracını (<code>node:test</code>) kullanıyorum:</p>
+      <pre><code>// topla.js
+function topla(a, b) {
+  return a + b;
+}
+
+module.exports = { topla };</code></pre>
+      <pre><code>// topla.test.js
+const test = require('node:test');
+const assert = require('node:assert');
+const { topla } = require('./topla');
+
+test('2 + 3 = 5', () =&gt; {
+  assert.strictEqual(topla(2, 3), 5);
+});</code></pre>
+      <p><code>package.json</code> içinde test komutu tek satır: <code>"test": "node --test"</code>. <code>node --test</code> argümansız çalışınca <code>*.test.js</code> gibi adlara uyan dosyaları kendisi bulup çalıştırıyor. Bir kere <code>npm install</code> dersen <code>package-lock.json</code> da oluşuyor. Bu dosyayı da repoya ekle, birazdan neden gerektiğini göreceğiz.</p>
+      <p>Şimdi asıl dosya, <code>.github/workflows/test.yml</code>:</p>
+      <pre><code>name: Testler
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test</code></pre>
+      <p>Satır satır okursak: <code>on</code>, main'e her push'ta ve her pull request'te çalış diyor. <code>runs-on</code>, işi bir Ubuntu makinesine veriyor. <code>actions/checkout</code> repoyu o makineye indiriyor, <code>actions/setup-node</code> Node 24'ü kuruyor. <code>npm ci</code> bağımlılıkları lock dosyasından kuruyor, <code>npm test</code> de testleri çalıştırıyor. Dosyayı commit'leyip push'ladığın an ilk çalışma başlıyor; sonucu reponun <strong>Actions</strong> sekmesinde görüyorsun.</p>
+      <h2>Test kırılınca ne oluyor?</h2>
+      <p>Birisi <code>a + b</code> yerine yanlışlıkla <code>a - b</code> yazsın. <code>node --test</code>, bir test başarısız olunca 1 çıkış koduyla bitiyor. GitHub için de kural net: 0 başarı, sıfırdan farklı her kod başarısızlık. O step kırmızıya dönüyor, arkasından gelen adımlar atlanıyor ve sonuç pull request'in içinde görünüyor. Repo ayarlarında branch koruması açıp "status check'ler geçmeden merge yok" dersen, kırık kod pull request'le main'e giremiyor bile.</p>
+      <figure><img src="/assets/blog/ci-cd-nedir-github-actions-ilk-otomatik-test/kirilan-adim.svg" alt="Üst üste iki şerit: üstteki şeritte dört bej blok sırayla dizilir ve sondaki karede siyah bir onay işareti vardır; alttaki şeritte ilk iki blok bej, üçüncü blok kırmızı, dördüncü blok soluk ve kesikli çerçevelidir, sondaki karede siyah bir çarpı vardır." loading="lazy"></figure>
+      <h2>Yorum: yeşil tik neyi kanıtlar, neyi kanıtlamaz</h2>
+      <p>Bence bu konuda en çok gözden kaçan şey şu: <strong>CI, testlerin kadar iyidir.</strong> Test yazmadan kurduğun bir workflow'daki yeşil tik yalnızca "proje temiz bir makinede kurulabildi" der. Bu da bir şeydir, ama "kod doğru çalışıyor" demek değildir. O yüzden ilk workflow'unu kurarken bir tane bile olsa gerçek bir test yazmanı öneririm. Yukarıdaki üç satırlık test bile kırmızı çarpıyı görmen için yeter.</p>
+      <p>İkinci tuzak <code>npm install</code> ile <code>npm ci</code> farkı. <code>npm ci</code> tam olarak otomatik ortamlar için yapılmış. Lock dosyası olmadan çalışmıyor, lock ile <code>package.json</code> uyuşmazsa lock'u sessizce güncellemek yerine hatayla duruyor; ne <code>package.json</code>'a ne de lock dosyasına yazıyor. CI'da istediğin davranış da bu: her seferinde aynı sürümler. Lock dosyasını <code>.gitignore</code>'a atan projelerde bu kapı baştan kapanıyor.</p>
+      <p>Üçüncüsü sürümler. GitHub, action sürümünü belirtmeyi "şiddetle" öneriyor; en güvenlisi de yayımlanmış sürümün commit SHA'sı. Öğrenci projesinde <code>@v7</code> gibi bir majör etiket bana kalırsa makul bir denge. Ama bunu bilerek seç, çünkü belgeler bile geride kalabiliyor: 7 Aralık 2026 itibarıyla GitHub'ın Node.js rehberindeki örnek hâlâ <code>checkout@v6</code> ve ömrü Nisan 2026'da dolan Node 20 ile duruyor, checkout ise v7'ye geçmiş durumda. Kopyala-yapıştırdan önce action'ın kendi deposuna bakmak iyi bir alışkanlık. Aynı sebeple <code>node-version</code> satırını da boş bırakma; setup-node'un kendi belgesi de sürümü her zaman yazmanı öneriyor.</p>
+      <p>CD tarafına gelince: otomatik deploy cazip, "push'la, site güncellensin" kim istemez. Ama sıralama önemli. Kırık kodu yakalayan bir kapın yoksa, CD kırık kodu da aynı hızla yayına taşır. Önce CI, sonra CD.</p>
+      <p>Karşı görüşü de hakkıyla söyleyeyim. Tek kişilik, iki dosyalık bir proje için pipeline kurmak gereksiz tören gibi gelebilir ve bu bazen doğru. Bir de baştan bilmekte fayda olan kenar durumlar var. Biri repoyu kendi hesabına kopyalayıp (fork) oradan pull request açtığında, gizli anahtarların (secret; <code>GITHUB_TOKEN</code> dışında) runner'a verilmiyor. setup-node da yüksek yetkili ya da hassas bilgiye erişen workflow'larda, önbellek gerekmiyorsa otomatik önbelleği kapatmayı öneriyor. Bunlar bilmen gereken ayrıntılar, korkman gereken şeyler değil. Public repoda standart runner'lar ücretsiz olduğu için de "maliyet" bahanesi pek kalmıyor.</p>
+      <p>Bir sonraki projende ilk commit'lerden birinde bu dosyayı ekle. Kırmızı çarpıyı ilk gördüğünde moralin bozulmasın: o çarpı birinin sabahını kurtarmış oluyor.</p>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://docs.github.com/en/actions/get-started/understand-github-actions" target="_blank" rel="noopener">GitHub Docs: Understanding GitHub Actions</a></li>
+        <li><a href="https://docs.github.com/en/actions/get-started/continuous-integration" target="_blank" rel="noopener">GitHub Docs: Continuous integration</a></li>
+        <li><a href="https://docs.github.com/en/actions/get-started/continuous-deployment" target="_blank" rel="noopener">GitHub Docs: Continuous deployment</a></li>
+        <li><a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs" target="_blank" rel="noopener">GitHub Docs: Building and testing Node.js</a></li>
+        <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" target="_blank" rel="noopener">GitHub Docs: Workflow syntax for GitHub Actions</a></li>
+        <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener">GitHub Docs: Events that trigger workflows</a></li>
+        <li><a href="https://docs.github.com/en/actions/get-started/quickstart" target="_blank" rel="noopener">GitHub Docs: Quickstart for GitHub Actions</a></li>
+        <li><a href="https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes" target="_blank" rel="noopener">GitHub Docs: Setting exit codes for actions</a></li>
+        <li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches" target="_blank" rel="noopener">GitHub Docs: About protected branches</a></li>
+        <li><a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs: Billing and usage</a></li>
+        <li><a href="https://github.com/actions/checkout" target="_blank" rel="noopener">actions/checkout</a></li>
+        <li><a href="https://github.com/actions/setup-node" target="_blank" rel="noopener">actions/setup-node</a></li>
+        <li><a href="https://docs.npmjs.com/cli/v11/commands/npm-ci" target="_blank" rel="noopener">npm Docs: npm ci</a></li>
+        <li><a href="https://nodejs.org/api/test.html" target="_blank" rel="noopener">Node.js Docs: Test runner</a></li>
+        <li><a href="https://github.com/nodejs/Release" target="_blank" rel="noopener">Node.js Release schedule</a></li>
+      </ul>
+    `,
+    en: {
+      tag: "DevOps",
+      title: "What is CI/CD? Set up your first automated test with GitHub Actions",
+      summary: "If you have tests but keep forgetting to run them, this one's for you. What CI actually is, the four moving parts of GitHub Actions, and a short workflow that runs your tests on every push.",
+      body: `
+        <p>Group project, two days before the deadline. Someone pushes a "tiny fix" to main, and the next morning everyone opens a broken app. The tests were there all along. Nobody remembered to run them. CI takes that "remembering" job away from people and hands it to a machine.</p>
+        <h2>CI and CD in one sentence each</h2>
+        <p>In GitHub's own words, continuous integration (CI) is a practice that requires frequently committing code to a shared repository. The automated part goes like this: every time you push, the code gets built and the tests run. Pushing often pays off in a simple way. Errors show up sooner, and when something breaks there's less code to dig through.</p>
+        <p>CD usually means continuous deployment: using automation to publish and deploy updates. The two usually get mentioned together, but this post sticks to the CI side. I'll explain why in the opinion part.</p>
+        <h2>The four parts of GitHub Actions</h2>
+        <p>GitHub Actions is the CI/CD platform built into GitHub. The vocabulary looks like a lot at first, but there are really just four pieces:</p>
+        <ul>
+          <li><strong>Event:</strong> whatever kicks off the workflow. A push, a new pull request, or a scheduled time.</li>
+          <li><strong>Workflow:</strong> the YAML file that describes what should happen. It lives in your repo's <code>.github/workflows/</code> folder and ends in <code>.yml</code> or <code>.yaml</code>.</li>
+          <li><strong>Job:</strong> a set of steps that run in order on the same machine. Each step is either a shell command or a ready-made action. An action is a reusable piece someone else wrote, like "download the repo" or "install Node".</li>
+          <li><strong>Runner:</strong> the machine that does the work. GitHub provides Ubuntu, Windows and macOS machines, and every run starts on a fresh, newly provisioned virtual machine.</li>
+        </ul>
+        <p>That last point matters. The global packages that have been sitting on your laptop for years and the environment variables you forgot about aren't there. That's part of why CI is the cure for "works on my machine".</p>
+        <figure><img src="/assets/blog/ci-cd-nedir-github-actions-ilk-otomatik-test/ci-akisi.svg" alt="A single arrow leaves a black square on the left and enters a white machine box with a hard black shadow; inside the box four blocks joined by short lines sit in a row from left to right, and an arrow out of the box leads to a black check mark in a square on the right." loading="lazy"></figure>
+        <h2>Your first workflow: npm test on every push</h2>
+        <p>Let's take a small Node project. To avoid installing extra packages, I'm using Node's built-in test runner (<code>node:test</code>):</p>
+        <pre><code>// topla.js
+function topla(a, b) {
+  return a + b;
+}
+
+module.exports = { topla };</code></pre>
+        <pre><code>// topla.test.js
+const test = require('node:test');
+const assert = require('node:assert');
+const { topla } = require('./topla');
+
+test('2 + 3 = 5', () =&gt; {
+  assert.strictEqual(topla(2, 3), 5);
+});</code></pre>
+        <p>(<code>topla</code> is Turkish for "add".) The test command in <code>package.json</code> is a single line: <code>"test": "node --test"</code>. Run without arguments, <code>node --test</code> finds files with names like <code>*.test.js</code> and runs them. Running <code>npm install</code> once also creates <code>package-lock.json</code>. Commit that file too; you'll see why in a minute.</p>
+        <p>Now the real file, <code>.github/workflows/test.yml</code>:</p>
+        <pre><code>name: Testler
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test</code></pre>
+        <p>Reading it line by line: <code>on</code> says run on every push to main and on every pull request. <code>runs-on</code> hands the job to an Ubuntu machine. <code>actions/checkout</code> downloads the repo onto that machine, and <code>actions/setup-node</code> installs Node 24. <code>npm ci</code> installs dependencies from the lock file, and <code>npm test</code> runs the tests. (<code>Testler</code> is just the workflow's display name, Turkish for "Tests".) The moment you commit and push this file, the first run starts, and you can watch it in the repo's <strong>Actions</strong> tab.</p>
+        <h2>What happens when a test breaks?</h2>
+        <p>Say someone accidentally writes <code>a - b</code> instead of <code>a + b</code>. When a test fails, <code>node --test</code> exits with code 1. GitHub's rule is just as clear: 0 means success, any non-zero code means failure. That step turns red, the steps after it are skipped, and the result shows up right in the pull request. If you turn on branch protection and require status checks to pass before merging, broken code can't even get into main through a pull request.</p>
+        <figure><img src="/assets/blog/ci-cd-nedir-github-actions-ilk-otomatik-test/kirilan-adim.svg" alt="Two strips stacked: in the top strip four beige blocks sit in a row and the square at the end holds a black check mark; in the bottom strip the first two blocks are beige, the third is red, the fourth is faded with a dashed outline, and the square at the end holds a black cross." loading="lazy"></figure>
+        <h2>My take: what a green check proves, and what it doesn't</h2>
+        <p>The thing people miss most often here: <strong>CI is only as good as your tests.</strong> A green check on a workflow with no tests only says "the project installed on a clean machine." That's worth something, but it's not the same as "the code works." So when you set up your first workflow, write at least one real test. Even the three-line test above is enough to see the red cross for yourself.</p>
+        <p>The second trap is <code>npm install</code> versus <code>npm ci</code>. <code>npm ci</code> was built for exactly this kind of automated environment. It won't run without a lock file, and if the lock file and <code>package.json</code> disagree, it stops with an error instead of quietly updating the lock. It doesn't write to either file. That's what you want in CI: the same versions, every time. Projects that put the lock file in <code>.gitignore</code> shut this door before they start.</p>
+        <p>Third: versions. GitHub "strongly" recommends pinning the action version, and the safest option is the commit SHA of a released version. For a student project, a major tag like <code>@v7</code> strikes a reasonable balance, if you ask me. Just make it a deliberate choice, because even the docs can lag behind: as of December 7, 2026, the example in GitHub's Node.js guide still uses <code>checkout@v6</code> and Node 20, which reached end of life in April 2026, while checkout has already moved on to v7. Checking the action's own repository before you copy and paste is a good habit. For the same reason, don't leave out the <code>node-version</code> line; setup-node's own docs recommend always specifying it.</p>
+        <p>As for CD: automatic deploys are tempting. Who doesn't want "push, and the site updates"? But order matters. Without a gate that catches broken code, CD ships broken code to production just as fast. CI first, then CD.</p>
+        <p>To be fair to the other side: for a one-person, two-file project, a pipeline can feel like pointless ceremony, and sometimes that's true. There are also a few edge cases worth knowing from day one. When someone copies the repo to their own account (a fork) and opens a pull request from there, your secrets (other than <code>GITHUB_TOKEN</code>) aren't passed to the runner. And setup-node recommends turning off automatic caching in workflows with elevated privileges or access to sensitive information, when caching isn't needed. These are details to know, not reasons to be scared. And since standard runners are free for public repos, "it costs money" doesn't really hold up as an excuse.</p>
+        <p>In your next project, add this file in one of the first commits. When you see that red cross for the first time, don't let it ruin your mood: it just saved someone's morning.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://docs.github.com/en/actions/get-started/understand-github-actions" target="_blank" rel="noopener">GitHub Docs: Understanding GitHub Actions</a></li>
+          <li><a href="https://docs.github.com/en/actions/get-started/continuous-integration" target="_blank" rel="noopener">GitHub Docs: Continuous integration</a></li>
+          <li><a href="https://docs.github.com/en/actions/get-started/continuous-deployment" target="_blank" rel="noopener">GitHub Docs: Continuous deployment</a></li>
+          <li><a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs" target="_blank" rel="noopener">GitHub Docs: Building and testing Node.js</a></li>
+          <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" target="_blank" rel="noopener">GitHub Docs: Workflow syntax for GitHub Actions</a></li>
+          <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener">GitHub Docs: Events that trigger workflows</a></li>
+          <li><a href="https://docs.github.com/en/actions/get-started/quickstart" target="_blank" rel="noopener">GitHub Docs: Quickstart for GitHub Actions</a></li>
+          <li><a href="https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes" target="_blank" rel="noopener">GitHub Docs: Setting exit codes for actions</a></li>
+          <li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches" target="_blank" rel="noopener">GitHub Docs: About protected branches</a></li>
+          <li><a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs: Billing and usage</a></li>
+          <li><a href="https://github.com/actions/checkout" target="_blank" rel="noopener">actions/checkout</a></li>
+          <li><a href="https://github.com/actions/setup-node" target="_blank" rel="noopener">actions/setup-node</a></li>
+          <li><a href="https://docs.npmjs.com/cli/v11/commands/npm-ci" target="_blank" rel="noopener">npm Docs: npm ci</a></li>
+          <li><a href="https://nodejs.org/api/test.html" target="_blank" rel="noopener">Node.js Docs: Test runner</a></li>
+          <li><a href="https://github.com/nodejs/Release" target="_blank" rel="noopener">Node.js Release schedule</a></li>
+        </ul>
+      `
+    }
+  },
+  {
     slug: "cors-hatasi-engelleyen-tarayici",
     issue: 2,
     date: "2026-11-30",
