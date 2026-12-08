@@ -160,6 +160,20 @@ window.SITE = {
       demo: "https://www.berkaycinar.dev"
     },
     {
+      name: "Limit Panel",
+      desc: {
+        tr: "Claude Code kullanımını gösteren yerel gösterge paneli: Claude Code'un diske yazdığı transkript dosyalarını salt okunur olarak ayrıştırır, token kullanımını gün, proje, model ve oturum bazında toplar ve React arayüzünde gösterir. Token harcamaz, hiçbir yere veri göndermez.",
+        en: "A local dashboard for Claude Code usage: it parses the transcript files Claude Code writes to disk (read-only), aggregates token usage by day, project, model and session, and shows it in a React UI. It spends no tokens and sends nothing anywhere."
+      },
+      summary: {
+        tr: "Claude Code token kullanımını yerelde gösteren, salt okunur gösterge paneli.",
+        en: "A local, read-only dashboard for Claude Code token usage."
+      },
+      tech: "React · Vite · Node.js · Express · Vitest",
+      github: "https://github.com/berkaycinar-dev/limit-panel",
+      commits: 1
+    },
+    {
       name: "Activity Tracking System",
       desc: {
         tr: "Aktif, boşta ve uyku durumlarını yerel veri tabanına kaydeden, günlük/haftalık rapor üreten Windows uygulaması. Veri dışarı gönderilmez.",
