@@ -85,6 +85,21 @@ window.SITE = {
   ===================================================================== */
   projects: [
     {
+      name: "Fullstack Atlas",
+      desc: {
+        tr: "Full stack temelleri için Türkçe çalışma sitesi: 16 bölgede 397 terim; her terimde benzetme, basit anlatım, örnek kod ve mülakat cevabı var. Flash kartlar (aralıklı tekrar), çoktan seçmeli test ve anlık arama içerir; ilerleme tarayıcıda tutulur. Build adımı ve bağımlılık yok, saf HTML, CSS ve ES modülleri.",
+        en: "A Turkish study site for full-stack fundamentals: 397 terms in 16 categories, each with an analogy, a plain-language explanation, example code and an interview answer. It includes flashcards (spaced repetition), a multiple-choice quiz and instant search; progress is kept in the browser. No build step or dependencies, plain HTML, CSS and ES modules."
+      },
+      summary: {
+        tr: "397 terimli flash kart, test ve aramalı full stack çalışma sitesi; derlemesiz, saf HTML, CSS ve JavaScript.",
+        en: "A full-stack study site with 397 terms, flashcards, a quiz and search; no build step, plain HTML, CSS and JavaScript."
+      },
+      tech: "HTML5 · CSS3 · JavaScript (ES modules)",
+      github: "https://github.com/berkaycinar-dev/fullstack-atlas",
+      commits: 2,
+      demo: "https://fullstack-atlas.vercel.app"
+    },
+    {
       name: "Anchorly",
       desc: {
         tr: "Görev ve alışkanlık takip uygulaması: tekrarlayan görevler, sürükle-bırak sıralama, aylık rutin tablosu, takvim, 6 tema ve Türkçe/İngilizce dil desteği. Vitest ile test edildi, Vercel'de yayında.",
