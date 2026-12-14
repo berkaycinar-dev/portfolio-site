@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://www.berkaycinar.dev/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur">
+<link rel="alternate" hreflang="tr" href="https://www.berkaycinar.dev/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur">
+<link rel="alternate" hreflang="en" href="https://www.berkaycinar.dev/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://www.berkaycinar.dev/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="og:site_name" content="Berkay Çınar">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Cookie, session ve localStorage: oturum bilgisi nerede durur?">
+<meta property="og:description" content="Giriş yaptın, sayfayı yeniledin, hâlâ içeridesin. Tarayıcı bunu nereden hatırlıyor? Cookie, session ve localStorage'ın farkını, HttpOnly ile SameSite'ın ne yaptığını ve oturum bilgisini neden her yere koymamak gerektiğini anlatıyorum.">
+<meta property="og:image" content="https://www.berkaycinar.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Berkay Çınar — Yazılım Mühendisliği Öğrencisi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.berkaycinar.dev/assets/og-image.png">
+<meta property="og:url" content="https://www.berkaycinar.dev/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur">
+<title>Cookie, session ve localStorage: oturum bilgisi nerede durur? — Berkay Çınar</title>
+<meta name="description" content="Giriş yaptın, sayfayı yeniledin, hâlâ içeridesin. Tarayıcı bunu nereden hatırlıyor? Cookie, session ve localStorage'ın farkını, HttpOnly ile SameSite'ın ne yaptığını ve oturum bilgisini neden her yere koymamak gerektiğini anlatıyorum.">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="top"><div class="wrap row">
+  <a class="logo" href="/"><i></i>Berkay Çınar</a>
+  <nav aria-label='Ana menü'><a href="/">Ana Sayfa</a><a href="/about">Hakkımda</a><a href="/projects">Projeler</a><a href="/experience">Deneyim</a><a href="/skills">Beceriler</a><a href="/blog" aria-current="page">Blog</a><a href="/contact">İletişim</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<article id="post" class="article" data-slug="cookie-session-localstorage-oturum-bilgisi-nerede-durur" data-dyn><div class="meta"><span>Hafta 4</span><span>14 Aralık 2026</span><span>Web</span></div><h1 class="page">Cookie, session ve localStorage: oturum bilgisi nerede durur?</h1><div class="prose">
+      <p>Giriş yaptın, sayfayı yeniledin, hâlâ içeridesin. Sekmeyi kapatıp açtın, yine içeridesin. Peki tarayıcı bunu nereden hatırlıyor? Cevap tek bir yer değil. Üç aday var ve hangisini seçtiğin, kullanıcının hesabının ne kadar güvende olacağını değiştiriyor.</p>
+      <h2>Önce sorun: HTTP unutkan</h2>
+      <p>HTTP varsayılan olarak durumsuz (stateless). Sunucu için her istek sıfırdan başlıyor; "bu istek az önce giriş yapan kişiden geliyor" bilgisi kendiliğinden gelmiyor. Çözüm basit bir fikir: sunucu bir ipucu verir, tarayıcı o ipucunu saklar ve her istekte geri gösterir. Asıl soru, o ipucunun nerede duracağı.</p>
+      <h2>Cookie: tarayıcı kendiliğinden geri yollar</h2>
+      <p>Cookie, sunucunun tarayıcıya verdiği küçük bir veri parçası. Sunucu <code>Set-Cookie</code> başlığıyla kurar, tarayıcı da sonraki isteklerde onu <code>Cookie</code> başlığıyla aynı sunucuya geri gönderir. Önemli kısım şu: bunu senin yazdığın bir kod yapmıyor, tarayıcı kendisi yapıyor.</p>
+      <pre><code>Set-Cookie: sid=rastgele-kimlik; HttpOnly; Secure; SameSite=Lax</code></pre>
+      <p>Noktalı virgülden sonraki parçalar, cookie'nin davranışını belirleyen ayarlar:</p>
+      <ul>
+        <li><strong>HttpOnly:</strong> JavaScript cookie'ye erişemez (<code>document.cookie</code> onu göstermez). Cookie yalnız sunucuya ulaştığında okunur.</li>
+        <li><strong>Secure:</strong> Cookie yalnız HTTPS ile, yani şifreli isteklerle gönderilir.</li>
+        <li><strong>SameSite:</strong> Cookie'nin siteler arası isteklerde gidip gitmeyeceğini söyler. <code>Strict</code> yalnız kendi sitesinden başlayan isteklerle gider. <code>Lax</code> buna ek olarak kullanıcı başka bir siteden o siteye tıklayıp geldiğinde de gider. <code>None</code> her durumda gider ve <code>Secure</code> ister.</li>
+      </ul>
+      <p>Bir de ömür var. <code>Max-Age</code> ya da <code>Expires</code> yoksa buna "session cookie" deniyor ve oturum bitince siliniyor. Bu isim kafa karıştırabilir, çünkü aşağıdaki "session" ile aynı şey değil.</p>
+      <h2>Session: asıl veri sunucuda</h2>
+      <p>Session, tarayıcıda duran bir şey değil, sunucudaki bir kayıt. OWASP'ın tarifiyle istemci tarafında session ID yalnızca bir tanımlayıcı olmalı; oturuma bağlı anlam ve mantık sunucuda saklanıyor. Yani tipik akış şöyle: giriş yaparsın, sunucu kendi tarafında bir oturum kaydı açar ve tarayıcıya yalnız o kaydın kimliğini bir cookie içinde verir. Cookie taşıyıcı, session ise sunucudaki kayıt.</p>
+      <p>Bu yüzden kimliğin değeri anlamsız ve tahmin edilemez olmalı. OWASP güçlü bir rastgele sayı üreticisi kullanılmasını ve en az 64 bit entropi istiyor.</p>
+      <h2>localStorage: sayfadaki JavaScript'in çekmecesi</h2>
+      <p>Web Storage iki parça: <code>localStorage</code> ve <code>sessionStorage</code>. Anahtar-değer çiftleri tutuyorlar, ikisi de yalnız aynı origin'e açık. <code>localStorage</code> tarayıcı kapanıp açılsa da duruyor, <code>sessionStorage</code> ise sekme kapanınca siliniyor. Bir de cookie'den önemli bir fark var: MDN'e göre bu depolama API'leri veriyi sunucuya hiç göndermiyor. Veriyi kodla yazıyor, kodla okuyorsun.</p>
+      <pre><code>localStorage.setItem("tema", "koyu");
+localStorage.getItem("tema"); // "koyu"</code></pre>
+      <p>Değerler her zaman string. Nesne vermek istersen <code>JSON.stringify</code> ile çevirip <code>JSON.parse</code> ile geri açman gerekiyor; doğrudan verirsen <code>"[object Object]"</code> saklanır. API ayrıca senkron: çalışırken öteki JavaScript'i bekletiyor.</p>
+      <figure><img src="/assets/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur/uc-yer.svg" alt="Solda tarayıcı kutusunda cookie ve localStorage kutuları, sağda içinde oturum kayıtları olan bir sunucu kutusu var. Cookie'den sunucuya siyah bir ok gider, sunucudan tarayıcıya kırmızı bir ok döner; localStorage'dan sunucuya ok yoktur, kesik çizgi bir engelde biter." loading="lazy"></figure>
+      <h2>Kim okuyabilir?</h2>
+      <p>Üç yeri tek bir soruyla karşılaştıralım: sayfadaki JavaScript neyi okuyabiliyor, sunucuya ne kendiliğinden gidiyor? Görselde onay işareti "evet", çarpı "hayır" demek. Kırmızı çarpı da asıl dikkat edeceğin yer: HttpOnly cookie, JavaScript'in elini kapıdan çeviriyor.</p>
+      <figure><img src="/assets/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur/kim-okur.svg" alt="Üç satır, iki sütun: sütunlar sayfadaki JavaScript ve sunucu. localStorage satırında JavaScript onaylı, sunucu çarpılı; normal cookie satırında ikisi de onaylı; HttpOnly cookie satırında JavaScript kırmızı çarpılı, sunucu onaylı." loading="lazy"></figure>
+      <h2>Yorum: oturum kimliğini nereye koymalı?</h2>
+      <p>Bana kalırsa net bir cevap var: oturum kimliği için <code>HttpOnly</code>, <code>Secure</code> ve <code>SameSite</code> ayarlı bir cookie. Gerekçesi bir kısaltmada düğümleniyor: XSS. XSS, sayfana kötü niyetli bir script'in girmesi demek; o script de sayfadaki diğer kod gibi JavaScript olarak çalışıyor. OWASP, session ID'yi local storage'a koymamanı söylüyor, çünkü oradaki veriye her zaman JavaScript erişebiliyor ve tek bir XSS açığı bu nesnelerdeki tüm veriyi çalmaya yetiyor. MDN de oturumu sürdüren cookie'lerde HttpOnly istiyor. HttpOnly cookie'yi o script bile okuyamaz.</p>
+      <p>Ama HttpOnly'ye fazla yüklenme. Yaptığı tek şey değerin JavaScript'ten okunmasını engellemek. Sayfandaki XSS açığını kapatmıyor; açığı kapatmak ayrı bir iş.</p>
+      <p>Cookie'nin de bedelleri var. Her istekle gittiği için çok cookie performansı kötüleştirebilir, boyut sınırı da cookie başına genelde 4KB. Bir de CSRF diye bir dert var: başka bir site, tarayıcının cookie'yi kendiliğinden eklemesinden faydalanıp senin adına istek göndermeye çalışabilir. SameSite buna karşı güzel bir ek önlem. Ama OWASP onu ayrı bir CSRF token'ının yerine koymuyor, tek bir savunma katmanı sayıyor.</p>
+      <p>Peki localStorage ne işe yarıyor? Hassas olmayan, kullanıcıya özel küçük ayarlar için: tema, dil, bir panelin açık ya da kapalı olması. Bunlar sızsa da kimsenin hesabı ele geçmez. Kimlik, parola ya da oturum anahtarı gibi bir şeyi oraya koymayacaksan, localStorage rahatça kullanılır.</p>
+      <p>Kolay düşülen bir karışıklık "session = cookie" sanmak. Değil: cookie taşıyıcı, session sunucudaki kayıt. Bunu bildiğinde "oturumu sunucudan nasıl sonlandırırım" gibi sorular da netleşiyor, çünkü kayıt senin sunucunda duruyor.</p>
+      <p>Karşı tarafın argümanına da yer vereyim. Ayrı bir API'ye bağlanan tek sayfa uygulaması yazarken oturum bilgisini localStorage'a koymak en kısa yol gibi görünüyor ve gerçekten kısa. Ama OWASP'ın Session Management rehberi alternatif olarak HttpOnly cookie'yi ya da Backend-for-Frontend desenini (tarayıcıyla API arasına kendi sunucunu koymak) öneriyor. Kısa yolu seçeceksen bedelini bilerek seç.</p>
+      <p>Sonraki projende giriş sistemini kurarken geliştirici araçlarını aç, depolama bölümüne bak ve hangi bilginin nerede durduğunu kendi gözünle gör. Kimlik cookie'de, tercih localStorage'da, asıl oturum sunucuda mı? Değilse bir şeyler yerinde değil.</p>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" target="_blank" rel="noopener">MDN: Using HTTP cookies</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API" target="_blank" rel="noopener">MDN: Web Storage API</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API" target="_blank" rel="noopener">MDN: Using the Web Storage API</a></li>
+        <li><a href="https://html.spec.whatwg.org/multipage/webstorage.html" target="_blank" rel="noopener">WHATWG HTML Living Standard: Web storage</a></li>
+        <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Session Management Cheat Sheet</a></li>
+        <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP HTML5 Security Cheat Sheet</a></li>
+      </ul>
+    </div><nav class="pn"><a href="/blog/ci-cd-nedir-github-actions-ilk-otomatik-test"><small>← Önceki yazı</small>CI/CD nedir? GitHub Actions ile ilk otomatik testini kur</a><span></span></nav><p><a class="more" href="/blog">← Tüm yazılar</a></p></article>
+</main>
+<footer class="foot"><div class="wrap"><b>Berkay Çınar</b><span>Yazılım Mühendisliği Öğrencisi · Ankara</span><a href="mailto:berkaycnr6767@gmail.com">berkaycnr6767@gmail.com</a><span>© 2026</span></div></footer>
+<script src="/content/posts.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/blog.js" defer></script>
+<script src="/assets/js/reveal.js" defer></script>
+</body>
+</html>

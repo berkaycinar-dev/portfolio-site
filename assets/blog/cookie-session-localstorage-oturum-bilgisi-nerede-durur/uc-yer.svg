@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300">
+  <title>Where state lives</title>
+  <desc>Browser holds a cookie and a localStorage box; only the cookie is sent to the server, which holds the session record and returns a small id</desc>
+  <rect x="1.5" y="1.5" width="697" height="297" fill="#f3f2ee" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- tarayici -->
+  <rect x="32" y="48" width="360" height="220" fill="#0b0b0b"/>
+  <rect x="24" y="40" width="360" height="220" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="24" y="40" width="360" height="30" fill="#0b0b0b"/>
+  <rect x="38" y="51" width="8" height="8" fill="#f3f2ee"/>
+  <rect x="54" y="51" width="8" height="8" fill="#f3f2ee"/>
+  <rect x="70" y="51" width="8" height="8" fill="#f3f2ee"/>
+
+  <!-- cookie kutusu -->
+  <rect x="52" y="94" width="140" height="64" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="68" y="116" width="20" height="20" fill="#0b0b0b"/>
+  <rect x="98" y="116" width="20" height="20" fill="#0b0b0b"/>
+  <rect x="128" y="116" width="20" height="20" fill="#0b0b0b"/>
+
+  <!-- localStorage kutusu -->
+  <rect x="52" y="184" width="140" height="64" fill="#ecebe6" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="68" y="206" width="20" height="20" fill="#0b0b0b"/>
+  <rect x="98" y="206" width="20" height="20" fill="#0b0b0b"/>
+
+  <!-- cookie -> sunucu (her istekte) -->
+  <line x1="192" y1="112" x2="478" y2="112" stroke="#0b0b0b" stroke-width="6"/>
+  <polygon points="474,98 498,112 474,126" fill="#0b0b0b"/>
+
+  <!-- sunucudan donen kimlik (kirmizi vurgu) -->
+  <line x1="498" y1="142" x2="220" y2="142" stroke="#d90000" stroke-width="6"/>
+  <polygon points="224,128 200,142 224,156" fill="#d90000"/>
+
+  <!-- localStorage: ok yok, engel -->
+  <line x1="192" y1="216" x2="290" y2="216" stroke="#6b6b66" stroke-width="4" stroke-dasharray="12 8"/>
+  <rect x="300" y="190" width="14" height="52" fill="#0b0b0b"/>
+
+  <!-- sunucu -->
+  <rect x="516" y="48" width="160" height="220" fill="#0b0b0b"/>
+  <rect x="508" y="40" width="160" height="220" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="508" y="40" width="160" height="30" fill="#0b0b0b"/>
+  <rect x="528" y="92" width="120" height="34" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="528" y="136" width="120" height="34" fill="#ecebe6" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="528" y="180" width="120" height="34" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+</svg>

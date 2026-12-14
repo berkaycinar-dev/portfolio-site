@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340">
+  <title>Who can read</title>
+  <desc>Three storage places against two readers, page JavaScript and server; one JavaScript door is blocked by a red barrier</desc>
+  <rect x="1.5" y="1.5" width="697" height="337" fill="#f3f2ee" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- sutun basliklari: sayfa (JS) ve sunucu -->
+  <rect x="402" y="22" width="56" height="44" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="412" y="34" width="36" height="6" fill="#0b0b0b"/>
+  <rect x="412" y="46" width="24" height="6" fill="#0b0b0b"/>
+  <rect x="552" y="22" width="56" height="14" fill="#0b0b0b"/>
+  <rect x="552" y="40" width="56" height="14" fill="#0b0b0b"/>
+  <rect x="552" y="58" width="56" height="8" fill="#0b0b0b"/>
+
+  <!-- satir 1: localStorage -->
+  <rect x="48" y="92" width="200" height="60" fill="#ecebe6" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="68" y="112" width="20" height="20" fill="#0b0b0b"/>
+  <rect x="98" y="112" width="20" height="20" fill="#0b0b0b"/>
+  <rect x="402" y="92" width="56" height="60" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+  <polyline points="414,124 428,138 448,106" fill="none" stroke="#0b0b0b" stroke-width="8" stroke-linecap="square"/>
+  <rect x="552" y="92" width="56" height="60" fill="#d6d5cf" stroke="#0b0b0b" stroke-width="3"/>
+  <line x1="566" y1="106" x2="594" y2="138" stroke="#0b0b0b" stroke-width="7"/>
+  <line x1="594" y1="106" x2="566" y2="138" stroke="#0b0b0b" stroke-width="7"/>
+
+  <!-- satir 2: normal cookie -->
+  <rect x="48" y="172" width="200" height="60" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="68" y="192" width="20" height="20" fill="#0b0b0b"/>
+  <rect x="98" y="192" width="20" height="20" fill="#0b0b0b"/>
+  <rect x="128" y="192" width="20" height="20" fill="#0b0b0b"/>
+  <rect x="402" y="172" width="56" height="60" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+  <polyline points="414,204 428,218 448,186" fill="none" stroke="#0b0b0b" stroke-width="8" stroke-linecap="square"/>
+  <rect x="552" y="172" width="56" height="60" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+  <polyline points="564,204 578,218 598,186" fill="none" stroke="#0b0b0b" stroke-width="8" stroke-linecap="square"/>
+
+  <!-- satir 3: HttpOnly cookie -->
+  <rect x="48" y="252" width="200" height="60" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="48" y="252" width="200" height="14" fill="#0b0b0b"/>
+  <rect x="68" y="276" width="20" height="20" fill="#0b0b0b"/>
+  <rect x="98" y="276" width="20" height="20" fill="#0b0b0b"/>
+  <rect x="128" y="276" width="20" height="20" fill="#0b0b0b"/>
+  <rect x="402" y="252" width="56" height="60" fill="#d90000" stroke="#0b0b0b" stroke-width="3"/>
+  <line x1="416" y1="266" x2="444" y2="298" stroke="#ffffff" stroke-width="7"/>
+  <line x1="444" y1="266" x2="416" y2="298" stroke="#ffffff" stroke-width="7"/>
+  <rect x="552" y="252" width="56" height="60" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+  <polyline points="564,284 578,298 598,266" fill="none" stroke="#0b0b0b" stroke-width="8" stroke-linecap="square"/>
+</svg>

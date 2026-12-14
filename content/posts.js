@@ -20,6 +20,107 @@
 */
 window.POSTS = [
   {
+    slug: "cookie-session-localstorage-oturum-bilgisi-nerede-durur",
+    issue: 4,
+    date: "2026-12-14",
+    tag: "Web",
+    title: "Cookie, session ve localStorage: oturum bilgisi nerede durur?",
+    summary: "Giriş yaptın, sayfayı yeniledin, hâlâ içeridesin. Tarayıcı bunu nereden hatırlıyor? Cookie, session ve localStorage'ın farkını, HttpOnly ile SameSite'ın ne yaptığını ve oturum bilgisini neden her yere koymamak gerektiğini anlatıyorum.",
+    body: `
+      <p>Giriş yaptın, sayfayı yeniledin, hâlâ içeridesin. Sekmeyi kapatıp açtın, yine içeridesin. Peki tarayıcı bunu nereden hatırlıyor? Cevap tek bir yer değil. Üç aday var ve hangisini seçtiğin, kullanıcının hesabının ne kadar güvende olacağını değiştiriyor.</p>
+      <h2>Önce sorun: HTTP unutkan</h2>
+      <p>HTTP varsayılan olarak durumsuz (stateless). Sunucu için her istek sıfırdan başlıyor; "bu istek az önce giriş yapan kişiden geliyor" bilgisi kendiliğinden gelmiyor. Çözüm basit bir fikir: sunucu bir ipucu verir, tarayıcı o ipucunu saklar ve her istekte geri gösterir. Asıl soru, o ipucunun nerede duracağı.</p>
+      <h2>Cookie: tarayıcı kendiliğinden geri yollar</h2>
+      <p>Cookie, sunucunun tarayıcıya verdiği küçük bir veri parçası. Sunucu <code>Set-Cookie</code> başlığıyla kurar, tarayıcı da sonraki isteklerde onu <code>Cookie</code> başlığıyla aynı sunucuya geri gönderir. Önemli kısım şu: bunu senin yazdığın bir kod yapmıyor, tarayıcı kendisi yapıyor.</p>
+      <pre><code>Set-Cookie: sid=rastgele-kimlik; HttpOnly; Secure; SameSite=Lax</code></pre>
+      <p>Noktalı virgülden sonraki parçalar, cookie'nin davranışını belirleyen ayarlar:</p>
+      <ul>
+        <li><strong>HttpOnly:</strong> JavaScript cookie'ye erişemez (<code>document.cookie</code> onu göstermez). Cookie yalnız sunucuya ulaştığında okunur.</li>
+        <li><strong>Secure:</strong> Cookie yalnız HTTPS ile, yani şifreli isteklerle gönderilir.</li>
+        <li><strong>SameSite:</strong> Cookie'nin siteler arası isteklerde gidip gitmeyeceğini söyler. <code>Strict</code> yalnız kendi sitesinden başlayan isteklerle gider. <code>Lax</code> buna ek olarak kullanıcı başka bir siteden o siteye tıklayıp geldiğinde de gider. <code>None</code> her durumda gider ve <code>Secure</code> ister.</li>
+      </ul>
+      <p>Bir de ömür var. <code>Max-Age</code> ya da <code>Expires</code> yoksa buna "session cookie" deniyor ve oturum bitince siliniyor. Bu isim kafa karıştırabilir, çünkü aşağıdaki "session" ile aynı şey değil.</p>
+      <h2>Session: asıl veri sunucuda</h2>
+      <p>Session, tarayıcıda duran bir şey değil, sunucudaki bir kayıt. OWASP'ın tarifiyle istemci tarafında session ID yalnızca bir tanımlayıcı olmalı; oturuma bağlı anlam ve mantık sunucuda saklanıyor. Yani tipik akış şöyle: giriş yaparsın, sunucu kendi tarafında bir oturum kaydı açar ve tarayıcıya yalnız o kaydın kimliğini bir cookie içinde verir. Cookie taşıyıcı, session ise sunucudaki kayıt.</p>
+      <p>Bu yüzden kimliğin değeri anlamsız ve tahmin edilemez olmalı. OWASP güçlü bir rastgele sayı üreticisi kullanılmasını ve en az 64 bit entropi istiyor.</p>
+      <h2>localStorage: sayfadaki JavaScript'in çekmecesi</h2>
+      <p>Web Storage iki parça: <code>localStorage</code> ve <code>sessionStorage</code>. Anahtar-değer çiftleri tutuyorlar, ikisi de yalnız aynı origin'e açık. <code>localStorage</code> tarayıcı kapanıp açılsa da duruyor, <code>sessionStorage</code> ise sekme kapanınca siliniyor. Bir de cookie'den önemli bir fark var: MDN'e göre bu depolama API'leri veriyi sunucuya hiç göndermiyor. Veriyi kodla yazıyor, kodla okuyorsun.</p>
+      <pre><code>localStorage.setItem("tema", "koyu");
+localStorage.getItem("tema"); // "koyu"</code></pre>
+      <p>Değerler her zaman string. Nesne vermek istersen <code>JSON.stringify</code> ile çevirip <code>JSON.parse</code> ile geri açman gerekiyor; doğrudan verirsen <code>"[object Object]"</code> saklanır. API ayrıca senkron: çalışırken öteki JavaScript'i bekletiyor.</p>
+      <figure><img src="/assets/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur/uc-yer.svg" alt="Solda tarayıcı kutusunda cookie ve localStorage kutuları, sağda içinde oturum kayıtları olan bir sunucu kutusu var. Cookie'den sunucuya siyah bir ok gider, sunucudan tarayıcıya kırmızı bir ok döner; localStorage'dan sunucuya ok yoktur, kesik çizgi bir engelde biter." loading="lazy"></figure>
+      <h2>Kim okuyabilir?</h2>
+      <p>Üç yeri tek bir soruyla karşılaştıralım: sayfadaki JavaScript neyi okuyabiliyor, sunucuya ne kendiliğinden gidiyor? Görselde onay işareti "evet", çarpı "hayır" demek. Kırmızı çarpı da asıl dikkat edeceğin yer: HttpOnly cookie, JavaScript'in elini kapıdan çeviriyor.</p>
+      <figure><img src="/assets/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur/kim-okur.svg" alt="Üç satır, iki sütun: sütunlar sayfadaki JavaScript ve sunucu. localStorage satırında JavaScript onaylı, sunucu çarpılı; normal cookie satırında ikisi de onaylı; HttpOnly cookie satırında JavaScript kırmızı çarpılı, sunucu onaylı." loading="lazy"></figure>
+      <h2>Yorum: oturum kimliğini nereye koymalı?</h2>
+      <p>Bana kalırsa net bir cevap var: oturum kimliği için <code>HttpOnly</code>, <code>Secure</code> ve <code>SameSite</code> ayarlı bir cookie. Gerekçesi bir kısaltmada düğümleniyor: XSS. XSS, sayfana kötü niyetli bir script'in girmesi demek; o script de sayfadaki diğer kod gibi JavaScript olarak çalışıyor. OWASP, session ID'yi local storage'a koymamanı söylüyor, çünkü oradaki veriye her zaman JavaScript erişebiliyor ve tek bir XSS açığı bu nesnelerdeki tüm veriyi çalmaya yetiyor. MDN de oturumu sürdüren cookie'lerde HttpOnly istiyor. HttpOnly cookie'yi o script bile okuyamaz.</p>
+      <p>Ama HttpOnly'ye fazla yüklenme. Yaptığı tek şey değerin JavaScript'ten okunmasını engellemek. Sayfandaki XSS açığını kapatmıyor; açığı kapatmak ayrı bir iş.</p>
+      <p>Cookie'nin de bedelleri var. Her istekle gittiği için çok cookie performansı kötüleştirebilir, boyut sınırı da cookie başına genelde 4KB. Bir de CSRF diye bir dert var: başka bir site, tarayıcının cookie'yi kendiliğinden eklemesinden faydalanıp senin adına istek göndermeye çalışabilir. SameSite buna karşı güzel bir ek önlem. Ama OWASP onu ayrı bir CSRF token'ının yerine koymuyor, tek bir savunma katmanı sayıyor.</p>
+      <p>Peki localStorage ne işe yarıyor? Hassas olmayan, kullanıcıya özel küçük ayarlar için: tema, dil, bir panelin açık ya da kapalı olması. Bunlar sızsa da kimsenin hesabı ele geçmez. Kimlik, parola ya da oturum anahtarı gibi bir şeyi oraya koymayacaksan, localStorage rahatça kullanılır.</p>
+      <p>Kolay düşülen bir karışıklık "session = cookie" sanmak. Değil: cookie taşıyıcı, session sunucudaki kayıt. Bunu bildiğinde "oturumu sunucudan nasıl sonlandırırım" gibi sorular da netleşiyor, çünkü kayıt senin sunucunda duruyor.</p>
+      <p>Karşı tarafın argümanına da yer vereyim. Ayrı bir API'ye bağlanan tek sayfa uygulaması yazarken oturum bilgisini localStorage'a koymak en kısa yol gibi görünüyor ve gerçekten kısa. Ama OWASP'ın Session Management rehberi alternatif olarak HttpOnly cookie'yi ya da Backend-for-Frontend desenini (tarayıcıyla API arasına kendi sunucunu koymak) öneriyor. Kısa yolu seçeceksen bedelini bilerek seç.</p>
+      <p>Sonraki projende giriş sistemini kurarken geliştirici araçlarını aç, depolama bölümüne bak ve hangi bilginin nerede durduğunu kendi gözünle gör. Kimlik cookie'de, tercih localStorage'da, asıl oturum sunucuda mı? Değilse bir şeyler yerinde değil.</p>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" target="_blank" rel="noopener">MDN: Using HTTP cookies</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API" target="_blank" rel="noopener">MDN: Web Storage API</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API" target="_blank" rel="noopener">MDN: Using the Web Storage API</a></li>
+        <li><a href="https://html.spec.whatwg.org/multipage/webstorage.html" target="_blank" rel="noopener">WHATWG HTML Living Standard: Web storage</a></li>
+        <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Session Management Cheat Sheet</a></li>
+        <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP HTML5 Security Cheat Sheet</a></li>
+      </ul>
+    `,
+    en: {
+      tag: "Web",
+      title: "Cookie, session and localStorage: where does login state live?",
+      summary: "You log in, refresh the page, and you're still in. How does the browser remember? Here's the difference between cookies, sessions and localStorage, what HttpOnly and SameSite do, and why login state shouldn't go just anywhere.",
+      body: `
+        <p>You log in, refresh the page, and you're still in. Close the tab, open it again, still in. So where does the browser remember that from? There isn't one answer. There are three candidates, and which one you pick changes how safe a user's account is.</p>
+        <h2>First, the problem: HTTP forgets</h2>
+        <p>HTTP is stateless by default. For the server, every request starts from zero, so "this request comes from the person who just logged in" doesn't arrive on its own. The fix is a simple idea: the server hands out a clue, the browser stores it and shows it again with every request. The real question is where that clue lives.</p>
+        <h2>Cookie: the browser sends it back by itself</h2>
+        <p>A cookie is a small piece of data a server gives to the browser. The server sets it with a <code>Set-Cookie</code> header, and the browser sends it back to the same server on later requests in a <code>Cookie</code> header. The important part: no code of yours does this. The browser does it on its own.</p>
+        <pre><code>Set-Cookie: sid=random-id; HttpOnly; Secure; SameSite=Lax</code></pre>
+        <p>The parts after the semicolons are settings that control how the cookie behaves:</p>
+        <ul>
+          <li><strong>HttpOnly:</strong> JavaScript can't access the cookie (<code>document.cookie</code> won't show it). It's only readable once it reaches the server.</li>
+          <li><strong>Secure:</strong> The cookie is only sent over HTTPS, meaning encrypted requests.</li>
+          <li><strong>SameSite:</strong> Decides whether the cookie goes along with cross-site requests. <code>Strict</code> sends it only on requests that start from its own site. <code>Lax</code> also sends it when a user clicks over from another site to that site. <code>None</code> sends it in every case and requires <code>Secure</code>.</li>
+        </ul>
+        <p>There's also a lifetime. Without <code>Max-Age</code> or <code>Expires</code> it's called a "session cookie" and gets deleted when the session ends. That name can be confusing, because it's not the same thing as the "session" below.</p>
+        <h2>Session: the real data stays on the server</h2>
+        <p>A session isn't something that sits in the browser; it's a record on the server. In OWASP's terms, the session ID should be just an identifier on the client side, while the meaning and logic tied to the session are stored on the server. So the typical flow goes like this: you log in, the server opens a session record on its side, and hands the browser only that record's ID inside a cookie. The cookie is the carrier, the session is the record on the server.</p>
+        <p>That's why the ID's value should be meaningless and unguessable. OWASP asks for a strong random number generator and at least 64 bits of entropy.</p>
+        <h2>localStorage: a drawer for JavaScript on the page</h2>
+        <p>Web Storage has two parts: <code>localStorage</code> and <code>sessionStorage</code>. Both hold key-value pairs, and both are open only to the same origin. <code>localStorage</code> stays even after the browser is closed and reopened, while <code>sessionStorage</code> is wiped when the tab closes. And here's an important difference from cookies: according to MDN, these storage APIs never send data to the server. You write the data with code and read it with code.</p>
+        <pre><code>localStorage.setItem("theme", "dark");
+localStorage.getItem("theme"); // "dark"</code></pre>
+        <p>Values are always strings. To store an object you have to convert it with <code>JSON.stringify</code> and unpack it with <code>JSON.parse</code>; pass the object directly and <code>"[object Object]"</code> gets stored. The API is also synchronous: while it works, other JavaScript has to wait.</p>
+        <figure><img src="/assets/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur/uc-yer.svg" alt="On the left a browser box holds a cookie box and a localStorage box; on the right a server box holds session records. A black arrow goes from the cookie to the server and a red arrow returns to the browser; localStorage has no arrow to the server, only a dashed line that ends at a barrier." loading="lazy"></figure>
+        <h2>Who can read it?</h2>
+        <p>Let's compare the three places with one question: what can JavaScript on the page read, and what goes to the server by itself? In the picture a check mark means "yes" and a cross means "no". The red cross is the one to look at: an HttpOnly cookie shuts JavaScript out.</p>
+        <figure><img src="/assets/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur/kim-okur.svg" alt="Three rows, two columns: the columns are page JavaScript and the server. In the localStorage row JavaScript has a check and the server a cross; in the regular cookie row both have checks; in the HttpOnly cookie row JavaScript has a red cross and the server a check." loading="lazy"></figure>
+        <h2>My take: where should the session ID go?</h2>
+        <p>I think there's a clear answer: a cookie with <code>HttpOnly</code>, <code>Secure</code> and <code>SameSite</code> set. The reasoning hangs on one acronym: XSS. XSS means a malicious script gets into your page, and it runs as JavaScript just like the rest of your code. OWASP says not to put the session ID in local storage, because JavaScript can always access what's there, and a single XSS flaw is enough to steal all the data in those objects. MDN also wants HttpOnly on the cookies that keep a user's session going. Even that script can't read an HttpOnly cookie.</p>
+        <p>But don't lean too hard on HttpOnly. All it does is stop JavaScript from reading the value. It doesn't close an XSS hole in your page; closing the hole is a separate job.</p>
+        <p>Cookies have costs too. They go with every request, so lots of cookies can hurt performance, and the size limit is usually 4KB per cookie. There's also CSRF: another site can try to take advantage of the browser adding your cookie by itself and send a request in your name. SameSite is a nice extra defense against that. But OWASP doesn't treat it as a replacement for a separate CSRF token, only as one layer of defense.</p>
+        <p>So what is localStorage good for? Small, non-sensitive, per-user settings: theme, language, whether a panel is open or closed. If those leak, nobody's account gets taken over. As long as you're not putting an identity, a password or a session key in there, localStorage is fine.</p>
+        <p>An easy mix-up is thinking "session = cookie". It isn't: the cookie is the carrier, the session is the record on the server. Once you know that, questions like "how do I end a session from the server" get clearer, because the record sits on your server.</p>
+        <p>Now the other side's argument. When you're writing a single-page app that talks to a separate API, putting login state in localStorage looks like the shortest path, and it really is short. But OWASP's Session Management cheat sheet suggests HttpOnly cookies or a Backend-for-Frontend pattern (putting your own server between the browser and the API) as alternatives. If you take the shortcut, take it knowing the price.</p>
+        <p>In your next project, when you build a login system, open the developer tools, look at the storage section and see with your own eyes which piece of info lives where. Identity in the cookie, preferences in localStorage, the real session on the server? If not, something's off.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" target="_blank" rel="noopener">MDN: Using HTTP cookies</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API" target="_blank" rel="noopener">MDN: Web Storage API</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API" target="_blank" rel="noopener">MDN: Using the Web Storage API</a></li>
+          <li><a href="https://html.spec.whatwg.org/multipage/webstorage.html" target="_blank" rel="noopener">WHATWG HTML Living Standard: Web storage</a></li>
+          <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Session Management Cheat Sheet</a></li>
+          <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP HTML5 Security Cheat Sheet</a></li>
+        </ul>
+      `
+    }
+  },
+  {
     slug: "ci-cd-nedir-github-actions-ilk-otomatik-test",
     issue: 3,
     date: "2026-12-07",
