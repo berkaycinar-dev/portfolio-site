@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300">
+  <title>Flex row axes</title>
+  <desc>A flex container with three items side by side; a thick black arrow left to right marks the main axis, a red arrow top to bottom marks the cross axis</desc>
+  <rect x="1.5" y="1.5" width="697" height="297" fill="#f3f2ee" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- kapsayici -->
+  <rect x="66" y="42" width="500" height="200" fill="#0b0b0b"/>
+  <rect x="60" y="36" width="500" height="200" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- uc oge (capraz eksende uzamis) -->
+  <rect x="72" y="48" width="100" height="176" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="184" y="48" width="100" height="176" fill="#ecebe6" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="296" y="48" width="100" height="176" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- ana eksen: soldan saga -->
+  <line x1="60" y1="270" x2="540" y2="270" stroke="#0b0b0b" stroke-width="8"/>
+  <polygon points="536,256 562,270 536,284" fill="#0b0b0b"/>
+
+  <!-- capraz eksen: yukaridan asagi (kirmizi vurgu) -->
+  <line x1="610" y1="36" x2="610" y2="212" stroke="#d90000" stroke-width="8"/>
+  <polygon points="596,208 610,236 624,208" fill="#d90000"/>
+</svg>

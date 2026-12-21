@@ -20,6 +20,127 @@
 */
 window.POSTS = [
   {
+    slug: "flexbox-iki-eksen-justify-content-align-items",
+    issue: 5,
+    date: "2026-12-21",
+    tag: "CSS",
+    title: "Flexbox'ta iki eksen: justify-content ile align-items neyi hizalıyor?",
+    summary: "justify-content yatay, align-items dikey değil. Biri ana ekseni, öteki çapraz ekseni hizalıyor. Eksenleri kafanıza oturtunca \"neden ortalanmıyor?\" sorusunun büyük kısmı da çözülüyor.",
+    body: `
+      <p>Bir div'i ortalamaya çalışırken <code>justify-content</code> ile <code>align-items</code> arasında gidip gelmediyseniz ya çok şanslısınız ya da henüz CSS yazmaya başlamadınız. Birini denersiniz, olmaz. Ötekini denersiniz, bir şey kayar ama yanlış yöne. Sonunda ikisini birden yazarsınız, çalışır, neden çalıştığını da pek bilmezsiniz.</p>
+      <p>Bu yazıda tek bir fikir var: Flexbox'ta "yatay" ve "dikey" diye düşünmeyi bırakıp <strong>iki eksen</strong> üzerinden düşünmek.</p>
+      <h2>Flexbox ne yapıyor?</h2>
+      <p>Flexbox, öğeleri satır ya da sütun halinde dizen tek boyutlu bir yerleşim yöntemi. Tek boyutlu, yani aynı anda yalnızca bir yönle ilgileniyor. Satırı ve sütunu birlikte yönetmek Grid'in işi.</p>
+      <p>Bir kapsayıcıya <code>display: flex</code> verdiğiniz anda içindeki öğeler iki eksene göre yerleşiyor:</p>
+      <ul>
+        <li><strong>Ana eksen:</strong> Öğelerin dizildiği yön.</li>
+        <li><strong>Çapraz eksen:</strong> Ana eksene dik olan yön.</li>
+      </ul>
+      <p>Ana ekseni <code>flex-direction</code> belirliyor. Dört değeri var: <code>row</code>, <code>row-reverse</code>, <code>column</code>, <code>column-reverse</code>. Varsayılanı <code>row</code>. Hiçbir şey yazmazsanız öğeler, Türkçe gibi soldan sağa yazılan bir dilde, satır yönünde diziliyor. Bu durumda ana eksen yatay, çapraz eksen dikey.</p>
+      <figure><img src="/assets/blog/flexbox-iki-eksen-justify-content-align-items/flex-eksenler-row.svg" alt="Bir flex kapsayıcıda yan yana üç öğe; soldan sağa uzanan kalın siyah ok ana ekseni, yukarıdan aşağı uzanan kırmızı ok çapraz ekseni gösteriyor." loading="lazy"></figure>
+      <h2>İki özellik, iki eksen</h2>
+      <p>İşin özü şu iki cümle:</p>
+      <ul>
+        <li><code>justify-content</code> öğeleri <strong>ana eksende</strong> hizalar.</li>
+        <li><code>align-items</code> öğeleri <strong>çapraz eksende</strong> hizalar.</li>
+      </ul>
+      <p>Hiçbir şey yazmadığınızda öğeler ana eksenin başına diziliyor ve çapraz eksende kapsayıcıyı dolduracak şekilde uzuyor. Kapsayıcının çapraz eksende sabit bir boyutu yoksa bütün öğeler en uzun öğe kadar uzun oluyor. Kartlarınız hep aynı boyda çıkıyorsa sebebi bu.</p>
+      <p><code>justify-content: center</code> öğeleri ana eksenin ortasında topluyor. <code>space-between</code> eşit aralıkla dağıtıyor ve uçlarda boşluk bırakmıyor, <code>space-around</code> uçlarda da küçük bir boşluk bırakıyor. <code>align-items: center</code> dediğinizde ise öğeler uzamayı bırakıp kendi boylarına dönüyor ve çapraz eksende ortalanıyor.</p>
+      <figure><img src="/assets/blog/flexbox-iki-eksen-justify-content-align-items/justify-content-seritler.svg" alt="Üst üste üç şerit, her birinde üç kutu: ilkinde kutular başa yaslı, ikincisinde ortada toplu, üçüncüsünde iki uca ve ortaya dağılmış; alttaki siyah ok ana ekseni gösteriyor." loading="lazy"></figure>
+      <h2>column'a geçince ne oluyor?</h2>
+      <p><code>flex-direction: column</code> yazınca öğeler yukarıdan aşağı diziliyor, yani <strong>ana eksen dikey</strong> oluyor. Çapraz eksen de yatay. <code>justify-content</code> hâlâ ana ekseni, <code>align-items</code> hâlâ çapraz ekseni hizalıyor. Özellikler aynı işi yapıyor, dönen şey eksenler.</p>
+      <p>"justify yatay, align dikey" kuralı tam burada çöküyor, çünkü yalnızca <code>row</code> için doğru.</p>
+      <figure><img src="/assets/blog/flexbox-iki-eksen-justify-content-align-items/row-column-karsilastirma.svg" alt="Yan yana iki kapsayıcı: solda öğeler yatay dizili, siyah ana eksen oku yatay ve kırmızı çapraz eksen oku dikey; sağda aynı öğeler dikey dizili, siyah ana eksen oku dikey ve kırmızı çapraz eksen oku yatay; aradaki gri çeyrek dönüş oku eksenlerin döndüğünü gösteriyor." loading="lazy"></figure>
+      <p>Hepimizin aradığı ortalama kalıbı da bu iki eksenin toplamı:</p>
+      <pre><code>.kapsayici {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100px;
+      }</code></pre>
+      <p><code>justify-content: center</code> ana eksende, <code>align-items: center</code> çapraz eksende ortalıyor. MDN'in örneği de kapsayıcıya <code>height: 100px</code> veriyor.</p>
+      <h2>Yorum: nerede işe yarar, nerede ayağınıza takılır</h2>
+      <h3>Ne zaman Flexbox, ne zaman değil</h3>
+      <p>Flexbox'ın yeri tek yönlü dizilimler: navigasyon çubuğu, yan yana butonlar, bir sıra kart, bir öğeyi ortalamak. Bir şeyleri tek bir çizgi boyunca dizip aradaki boşluğu dağıtacaksanız doğru araç bu.</p>
+      <p>Satırlar ve sütunlar birlikte hizalanacaksa iş değişiyor. Flexbox'ta öğeler tek satıra sığmayınca alt satıra geçebiliyor; buna sarma (wrap) deniyor ve <code>flex-wrap</code> ile açılıyor. Sarılan satırlarda, boşluk dağıtımı açısından her satır ayrı bir flex kapsayıcı gibi davranıyor. Sonuç: üst satırdaki bir kartı alt satırdakiyle aynı hizaya getiremiyorsunuz. Pratik ayrım şu: "bunlar bir sıra mı, yoksa bir ızgara mı?" diye sorun. Izgaraysa Grid'e geçin. Flexbox'la bir tabloyu taklit etmeye çalışmak, yanlış aletle iyi iş çıkarmaya uğraşmak gibi.</p>
+      <h3>Tuzaklar</h3>
+      <p><strong>"justify-content çalışmıyor."</strong> Çoğu zaman çalışıyor ama dağıtacak boş alan yok. web.dev bunu net koyuyor: <code>justify-content</code> yalnızca ana eksende boş alan varsa bir şey yapar. <code>column</code> düzeninde o boş alanın oluşması için kapsayıcıya yükseklik vermeniz gerekiyor. Yükseklik yoksa kapsayıcı içerik kadar kalıyor ve dikey ortalama hiçbir şey yapmıyor gibi görünüyor. Bir şey ortalanmıyorsa ben olsam özelliği değiştirmeden önce kapsayıcının gerçek boyutuna bakardım. Tarayıcının geliştirici araçlarında kutuyu seçmek çoğu zaman cevabı veriyor.</p>
+      <p><strong>justify-items yazmak.</strong> Grid alışkanlığıyla <code>justify-items</code> yazarsanız Flexbox bunu yok sayıyor. Tek bir öğeyi ana eksende ayırmak istiyorsanız, mesela navbar'da son linki sağa itmek için, auto margin kullanılıyor. Burada yön önemli: auto margin, uygulandığı yöndeki bütün boş alanı emiyor. Son linke <code>margin-left: auto</code> verirseniz solundaki boşluğu yutuyor ve sağa yaslanıyor. Kısa yoldan <code>margin: auto</code> yazmak aynı şey değil, çünkü o zaman boşluk tek bir yöne değil her yöne uygulanıyor.</p>
+      <p><strong>-reverse ile sıra değiştirmek.</strong> <code>row-reverse</code> ve <code>column-reverse</code> yalnızca görsel sırayı değiştiriyor. Ekran okuyucu ve klavyeyle gezinme hâlâ HTML'deki sırayı izliyor. Göze düzgün görünen bir menü, Tab tuşuyla gezen biri için karmakarışık olabilir. Sıra gerçekten farklı olmalıysa HTML'i değiştirmek daha dürüst bir çözüm. Bu, listedeki en sinsi tuzak, çünkü ekranda hiçbir hata görünmüyor.</p>
+      <h3>Abartılan ve gerçek olan</h3>
+      <p>Flexbox'ı "her yerleşim derdinin çözümü" diye anlatmak abartı. Tek boyutlu bir araç ve bunu saklamıyor. Öte yandan "Flexbox zor, ezber ister" algısı da haksız. Akılda tutulacak şey çok az: iki eksen ve hangi özelliğin hangisine baktığı.</p>
+      <p>Karşı görüşün de hakkını vereyim. Bazıları "yatay/dikey" kestirmesinin yeni başlayan için daha hızlı olduğunu, eksen dilinin gereksiz soyut kaldığını düşünebilir. Bana kalırsa gündelik işlerin büyük kısmı <code>row</code> ile yapıldığı için bu kestirme çoğu zaman tutuyor da; bu bir tahmin, elimde bunu ölçen bir kaynak yok. Ama <code>column</code>'a geçtiğiniz ilk gün kestirme sizi yarı yolda bırakıyor ve neden bıraktığını da söylemiyor. Eksen modeli ise ilk günden sona kadar aynı kalıyor. MDN'in Flexbox anlatımının da bu kestirmeye değil, eksen tanımlarına dayanması bence boşuna değil. Bu yüzden en baştan eksenlerle başlamak, sonradan yanlış bir kuralı söküp atmaktan çok daha ucuz.</p>
+      <p>Abartılan bir başka şey de "Flexbox mu Grid mi?" kavgası. İkisi rakip değil, farklı soruların cevabı. Bana sorarsanız, bir sayfa iskeletini Grid'le kurup içindeki butonları Flexbox'la dizmek gayet doğal bir ikili.</p>
+      <p>Öğrenciyseniz önerim basit: hizalama yazmadan önce kâğıda bir ok çizin. Öğeler hangi yöne diziliyor? O sizin ana ekseniniz ve <code>justify-content</code>'in alanı. Ona dik olan her şey <code>align-items</code>'ın. Ok çizmek alışkanlık olunca tahmin yürütmek de bitiyor.</p>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox" target="_blank" rel="noopener">MDN Learn: Flexbox</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" target="_blank" rel="noopener">MDN: Basic concepts of flexbox</a></li>
+        <li><a href="https://web.dev/learn/css/flexbox" target="_blank" rel="noopener">web.dev Learn CSS: Flexbox</a></li>
+        <li><a href="https://www.w3.org/TR/css-flexbox-1/" target="_blank" rel="noopener">W3C CSS Flexible Box Layout Module Level 1</a></li>
+      </ul>
+    `,
+    en: {
+      tag: "CSS",
+      title: "Flexbox's two axes: what do justify-content and align-items actually align?",
+      summary: "justify-content isn't horizontal and align-items isn't vertical. One aligns the main axis, the other the cross axis. Get the axes straight and most of your \"why won't this center?\" moments go away.",
+      body: `
+        <p>If you've never bounced between <code>justify-content</code> and <code>align-items</code> while trying to center a div, you're either very lucky or you haven't started writing CSS yet. You try one, nothing happens. You try the other, something moves, but the wrong way. Eventually you write both, it works, and you're not really sure why.</p>
+        <p>This post has one idea: stop thinking about Flexbox in terms of "horizontal" and "vertical" and start thinking in terms of <strong>two axes</strong>.</p>
+        <h2>What does Flexbox do?</h2>
+        <p>Flexbox is a one-dimensional layout method that arranges items in rows or columns. One-dimensional means it only deals with one direction at a time. Handling rows and columns together is Grid's job.</p>
+        <p>As soon as you give a container <code>display: flex</code>, the items inside it are laid out along two axes:</p>
+        <ul>
+          <li><strong>Main axis:</strong> the direction the items are laid out in.</li>
+          <li><strong>Cross axis:</strong> the direction perpendicular to the main axis.</li>
+        </ul>
+        <p>The main axis is set by <code>flex-direction</code>. It has four values: <code>row</code>, <code>row-reverse</code>, <code>column</code>, <code>column-reverse</code>. The default is <code>row</code>. If you don't write anything, the items line up along the row in a left-to-right language like English. In that case the main axis is horizontal and the cross axis is vertical.</p>
+        <figure><img src="/assets/blog/flexbox-iki-eksen-justify-content-align-items/flex-eksenler-row.svg" alt="Three items side by side in a flex container; a thick black arrow running left to right shows the main axis, and a red arrow running top to bottom shows the cross axis." loading="lazy"></figure>
+        <h2>Two properties, two axes</h2>
+        <p>Here's the whole thing in two lines:</p>
+        <ul>
+          <li><code>justify-content</code> aligns items on the <strong>main axis</strong>.</li>
+          <li><code>align-items</code> aligns items on the <strong>cross axis</strong>.</li>
+        </ul>
+        <p>If you don't set anything, the items line up at the start of the main axis and stretch along the cross axis to fill the container. If the container has no fixed size on the cross axis, every item ends up as tall as the tallest one. If your cards always come out the same height, that's why.</p>
+        <p><code>justify-content: center</code> groups the items in the middle of the main axis. <code>space-between</code> spreads them out with equal gaps and leaves no space at the ends, while <code>space-around</code> leaves a small gap at the ends too. Set <code>align-items: center</code> and the items stop stretching, go back to their own height, and sit centered on the cross axis.</p>
+        <figure><img src="/assets/blog/flexbox-iki-eksen-justify-content-align-items/justify-content-seritler.svg" alt="Three stacked strips with three boxes each: packed at the start in the first, grouped in the middle in the second, spread to both ends and the middle in the third; a black arrow below shows the main axis." loading="lazy"></figure>
+        <h2>What happens when you switch to column?</h2>
+        <p>Write <code>flex-direction: column</code> and the items stack top to bottom, which makes the <strong>main axis vertical</strong>. The cross axis is now horizontal. <code>justify-content</code> still aligns the main axis, and <code>align-items</code> still aligns the cross axis. The properties haven't changed at all; the axes have rotated underneath them.</p>
+        <p>This is exactly where "justify is horizontal, align is vertical" breaks down, because it's only true for <code>row</code>.</p>
+        <figure><img src="/assets/blog/flexbox-iki-eksen-justify-content-align-items/row-column-karsilastirma.svg" alt="Two containers side by side: on the left the items run horizontally with a horizontal black main-axis arrow, on the right the same items stack vertically with a vertical black main-axis arrow; the red cross-axis arrows have swapped too, and a grey quarter-turn arrow between them shows the axes rotating." loading="lazy"></figure>
+        <p>The centering pattern we're all searching for is just these two axes added together:</p>
+        <pre><code>.container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100px;
+        }</code></pre>
+        <p><code>justify-content: center</code> centers on the main axis, and <code>align-items: center</code> centers on the cross axis. MDN's example gives the container <code>height: 100px</code> as well.</p>
+        <h2>Commentary: where it helps, where it trips you up</h2>
+        <h3>When to reach for Flexbox, and when not to</h3>
+        <p>Flexbox is at home in one-directional layouts: a navigation bar, buttons side by side, a row of cards, centering a single element. If you're lining things up along one line and sharing out the space between them, it's the right tool.</p>
+        <p>Things change when rows and columns have to line up together. In Flexbox, items that don't fit on one line can move down to the next; that's called wrapping, and you turn it on with <code>flex-wrap</code>. Once lines wrap, each line acts like its own flex container as far as distributing space goes. The result: you can't line up a card in the top row with one in the row below. The practical test, as I see it, is to ask "is this a row, or is this a grid?" If it's a grid, switch to Grid. Faking a table with Flexbox means fighting the tool for a result it was never built to give.</p>
+        <h3>Gotchas</h3>
+        <p><strong>"justify-content isn't working."</strong> Usually it is; there's just no free space to distribute. web.dev puts it clearly: <code>justify-content</code> only does something if there's free space on the main axis. In a <code>column</code> layout, the container needs a height for that free space to exist. Without one, the container stays as tall as its content and vertical centering looks like it does nothing. If something won't center, I'd check the container's real size before swapping properties. Selecting the box in your browser's dev tools often gives you the answer.</p>
+        <p><strong>Writing justify-items.</strong> If you write <code>justify-items</code> out of Grid habit, Flexbox ignores it. To separate a single item on the main axis, say to push the last link in a navbar to the right, you use an auto margin. Direction matters here: an auto margin soaks up all the free space on the side it's applied to. Give the last link <code>margin-left: auto</code> and it eats the space to its left and ends up on the right. The shorthand <code>margin: auto</code> isn't the same thing, because then the space goes to every side, not just one.</p>
+        <p><strong>Reordering with -reverse.</strong> <code>row-reverse</code> and <code>column-reverse</code> only change the visual order. Screen readers and keyboard navigation still follow the order in the HTML. A menu that looks fine can be a mess for someone moving through it with the Tab key. If the order really needs to be different, changing the HTML is the more honest fix. I think this is the sneakiest trap on the list, because nothing on screen looks wrong.</p>
+        <h3>The hype and the reality</h3>
+        <p>Selling Flexbox as "the fix for every layout problem" is an overstatement. It's a one-dimensional tool and it doesn't pretend otherwise. On the other hand, the idea that "Flexbox is hard and you have to memorize it" isn't fair either. There's very little to keep in your head: two axes, and which property looks at which.</p>
+        <p>To be fair to the other side: some people might say the "horizontal/vertical" shortcut is quicker for beginners and that the axis vocabulary is needlessly abstract. My guess is that since most everyday work happens in <code>row</code>, the shortcut does hold most of the time, though I don't have a source that measures it. But the first day you switch to <code>column</code>, the shortcut leaves you stranded and doesn't tell you why. The axis model stays the same from day one. I don't think it's a coincidence that MDN's Flexbox guide is built on the axis definitions rather than that shortcut. That's why starting with axes is far cheaper than ripping out a wrong rule later.</p>
+        <p>Another overhyped thing is the "Flexbox or Grid?" fight. They aren't rivals; they answer different questions. If you ask me, building a page skeleton with Grid and lining up the buttons inside it with Flexbox is a perfectly natural pairing.</p>
+        <p>If you're a student, my advice is simple: before you write any alignment, draw an arrow on paper. Which way are the items laid out? That's your main axis, and it's <code>justify-content</code>'s territory. Everything perpendicular to it belongs to <code>align-items</code>. Once drawing the arrow becomes a habit, the guessing stops.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox" target="_blank" rel="noopener">MDN Learn: Flexbox</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" target="_blank" rel="noopener">MDN: Basic concepts of flexbox</a></li>
+          <li><a href="https://web.dev/learn/css/flexbox" target="_blank" rel="noopener">web.dev Learn CSS: Flexbox</a></li>
+          <li><a href="https://www.w3.org/TR/css-flexbox-1/" target="_blank" rel="noopener">W3C CSS Flexible Box Layout Module Level 1</a></li>
+        </ul>
+      `
+    }
+  },
+  {
     slug: "cookie-session-localstorage-oturum-bilgisi-nerede-durur",
     issue: 4,
     date: "2026-12-14",

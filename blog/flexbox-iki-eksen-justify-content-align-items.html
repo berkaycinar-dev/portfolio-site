@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://www.berkaycinar.dev/blog/flexbox-iki-eksen-justify-content-align-items">
+<link rel="alternate" hreflang="tr" href="https://www.berkaycinar.dev/blog/flexbox-iki-eksen-justify-content-align-items">
+<link rel="alternate" hreflang="en" href="https://www.berkaycinar.dev/blog/flexbox-iki-eksen-justify-content-align-items?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://www.berkaycinar.dev/blog/flexbox-iki-eksen-justify-content-align-items">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="og:site_name" content="Berkay Çınar">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Flexbox'ta iki eksen: justify-content ile align-items neyi hizalıyor?">
+<meta property="og:description" content="justify-content yatay, align-items dikey değil. Biri ana ekseni, öteki çapraz ekseni hizalıyor. Eksenleri kafanıza oturtunca &quot;neden ortalanmıyor?&quot; sorusunun büyük kısmı da çözülüyor.">
+<meta property="og:image" content="https://www.berkaycinar.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Berkay Çınar — Yazılım Mühendisliği Öğrencisi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.berkaycinar.dev/assets/og-image.png">
+<meta property="og:url" content="https://www.berkaycinar.dev/blog/flexbox-iki-eksen-justify-content-align-items">
+<title>Flexbox'ta iki eksen: justify-content ile align-items neyi hizalıyor? — Berkay Çınar</title>
+<meta name="description" content="justify-content yatay, align-items dikey değil. Biri ana ekseni, öteki çapraz ekseni hizalıyor. Eksenleri kafanıza oturtunca &quot;neden ortalanmıyor?&quot; sorusunun büyük kısmı da çözülüyor.">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="top"><div class="wrap row">
+  <a class="logo" href="/"><i></i>Berkay Çınar</a>
+  <nav aria-label='Ana menü'><a href="/">Ana Sayfa</a><a href="/about">Hakkımda</a><a href="/projects">Projeler</a><a href="/experience">Deneyim</a><a href="/skills">Beceriler</a><a href="/blog" aria-current="page">Blog</a><a href="/contact">İletişim</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<article id="post" class="article" data-slug="flexbox-iki-eksen-justify-content-align-items" data-dyn><div class="meta"><span>Hafta 5</span><span>21 Aralık 2026</span><span>CSS</span></div><h1 class="page">Flexbox'ta iki eksen: justify-content ile align-items neyi hizalıyor?</h1><div class="prose">
+      <p>Bir div'i ortalamaya çalışırken <code>justify-content</code> ile <code>align-items</code> arasında gidip gelmediyseniz ya çok şanslısınız ya da henüz CSS yazmaya başlamadınız. Birini denersiniz, olmaz. Ötekini denersiniz, bir şey kayar ama yanlış yöne. Sonunda ikisini birden yazarsınız, çalışır, neden çalıştığını da pek bilmezsiniz.</p>
+      <p>Bu yazıda tek bir fikir var: Flexbox'ta "yatay" ve "dikey" diye düşünmeyi bırakıp <strong>iki eksen</strong> üzerinden düşünmek.</p>
+      <h2>Flexbox ne yapıyor?</h2>
+      <p>Flexbox, öğeleri satır ya da sütun halinde dizen tek boyutlu bir yerleşim yöntemi. Tek boyutlu, yani aynı anda yalnızca bir yönle ilgileniyor. Satırı ve sütunu birlikte yönetmek Grid'in işi.</p>
+      <p>Bir kapsayıcıya <code>display: flex</code> verdiğiniz anda içindeki öğeler iki eksene göre yerleşiyor:</p>
+      <ul>
+        <li><strong>Ana eksen:</strong> Öğelerin dizildiği yön.</li>
+        <li><strong>Çapraz eksen:</strong> Ana eksene dik olan yön.</li>
+      </ul>
+      <p>Ana ekseni <code>flex-direction</code> belirliyor. Dört değeri var: <code>row</code>, <code>row-reverse</code>, <code>column</code>, <code>column-reverse</code>. Varsayılanı <code>row</code>. Hiçbir şey yazmazsanız öğeler, Türkçe gibi soldan sağa yazılan bir dilde, satır yönünde diziliyor. Bu durumda ana eksen yatay, çapraz eksen dikey.</p>
+      <figure><img src="/assets/blog/flexbox-iki-eksen-justify-content-align-items/flex-eksenler-row.svg" alt="Bir flex kapsayıcıda yan yana üç öğe; soldan sağa uzanan kalın siyah ok ana ekseni, yukarıdan aşağı uzanan kırmızı ok çapraz ekseni gösteriyor." loading="lazy"></figure>
+      <h2>İki özellik, iki eksen</h2>
+      <p>İşin özü şu iki cümle:</p>
+      <ul>
+        <li><code>justify-content</code> öğeleri <strong>ana eksende</strong> hizalar.</li>
+        <li><code>align-items</code> öğeleri <strong>çapraz eksende</strong> hizalar.</li>
+      </ul>
+      <p>Hiçbir şey yazmadığınızda öğeler ana eksenin başına diziliyor ve çapraz eksende kapsayıcıyı dolduracak şekilde uzuyor. Kapsayıcının çapraz eksende sabit bir boyutu yoksa bütün öğeler en uzun öğe kadar uzun oluyor. Kartlarınız hep aynı boyda çıkıyorsa sebebi bu.</p>
+      <p><code>justify-content: center</code> öğeleri ana eksenin ortasında topluyor. <code>space-between</code> eşit aralıkla dağıtıyor ve uçlarda boşluk bırakmıyor, <code>space-around</code> uçlarda da küçük bir boşluk bırakıyor. <code>align-items: center</code> dediğinizde ise öğeler uzamayı bırakıp kendi boylarına dönüyor ve çapraz eksende ortalanıyor.</p>
+      <figure><img src="/assets/blog/flexbox-iki-eksen-justify-content-align-items/justify-content-seritler.svg" alt="Üst üste üç şerit, her birinde üç kutu: ilkinde kutular başa yaslı, ikincisinde ortada toplu, üçüncüsünde iki uca ve ortaya dağılmış; alttaki siyah ok ana ekseni gösteriyor." loading="lazy"></figure>
+      <h2>column'a geçince ne oluyor?</h2>
+      <p><code>flex-direction: column</code> yazınca öğeler yukarıdan aşağı diziliyor, yani <strong>ana eksen dikey</strong> oluyor. Çapraz eksen de yatay. <code>justify-content</code> hâlâ ana ekseni, <code>align-items</code> hâlâ çapraz ekseni hizalıyor. Özellikler aynı işi yapıyor, dönen şey eksenler.</p>
+      <p>"justify yatay, align dikey" kuralı tam burada çöküyor, çünkü yalnızca <code>row</code> için doğru.</p>
+      <figure><img src="/assets/blog/flexbox-iki-eksen-justify-content-align-items/row-column-karsilastirma.svg" alt="Yan yana iki kapsayıcı: solda öğeler yatay dizili, siyah ana eksen oku yatay ve kırmızı çapraz eksen oku dikey; sağda aynı öğeler dikey dizili, siyah ana eksen oku dikey ve kırmızı çapraz eksen oku yatay; aradaki gri çeyrek dönüş oku eksenlerin döndüğünü gösteriyor." loading="lazy"></figure>
+      <p>Hepimizin aradığı ortalama kalıbı da bu iki eksenin toplamı:</p>
+      <pre><code>.kapsayici {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100px;
+      }</code></pre>
+      <p><code>justify-content: center</code> ana eksende, <code>align-items: center</code> çapraz eksende ortalıyor. MDN'in örneği de kapsayıcıya <code>height: 100px</code> veriyor.</p>
+      <h2>Yorum: nerede işe yarar, nerede ayağınıza takılır</h2>
+      <h3>Ne zaman Flexbox, ne zaman değil</h3>
+      <p>Flexbox'ın yeri tek yönlü dizilimler: navigasyon çubuğu, yan yana butonlar, bir sıra kart, bir öğeyi ortalamak. Bir şeyleri tek bir çizgi boyunca dizip aradaki boşluğu dağıtacaksanız doğru araç bu.</p>
+      <p>Satırlar ve sütunlar birlikte hizalanacaksa iş değişiyor. Flexbox'ta öğeler tek satıra sığmayınca alt satıra geçebiliyor; buna sarma (wrap) deniyor ve <code>flex-wrap</code> ile açılıyor. Sarılan satırlarda, boşluk dağıtımı açısından her satır ayrı bir flex kapsayıcı gibi davranıyor. Sonuç: üst satırdaki bir kartı alt satırdakiyle aynı hizaya getiremiyorsunuz. Pratik ayrım şu: "bunlar bir sıra mı, yoksa bir ızgara mı?" diye sorun. Izgaraysa Grid'e geçin. Flexbox'la bir tabloyu taklit etmeye çalışmak, yanlış aletle iyi iş çıkarmaya uğraşmak gibi.</p>
+      <h3>Tuzaklar</h3>
+      <p><strong>"justify-content çalışmıyor."</strong> Çoğu zaman çalışıyor ama dağıtacak boş alan yok. web.dev bunu net koyuyor: <code>justify-content</code> yalnızca ana eksende boş alan varsa bir şey yapar. <code>column</code> düzeninde o boş alanın oluşması için kapsayıcıya yükseklik vermeniz gerekiyor. Yükseklik yoksa kapsayıcı içerik kadar kalıyor ve dikey ortalama hiçbir şey yapmıyor gibi görünüyor. Bir şey ortalanmıyorsa ben olsam özelliği değiştirmeden önce kapsayıcının gerçek boyutuna bakardım. Tarayıcının geliştirici araçlarında kutuyu seçmek çoğu zaman cevabı veriyor.</p>
+      <p><strong>justify-items yazmak.</strong> Grid alışkanlığıyla <code>justify-items</code> yazarsanız Flexbox bunu yok sayıyor. Tek bir öğeyi ana eksende ayırmak istiyorsanız, mesela navbar'da son linki sağa itmek için, auto margin kullanılıyor. Burada yön önemli: auto margin, uygulandığı yöndeki bütün boş alanı emiyor. Son linke <code>margin-left: auto</code> verirseniz solundaki boşluğu yutuyor ve sağa yaslanıyor. Kısa yoldan <code>margin: auto</code> yazmak aynı şey değil, çünkü o zaman boşluk tek bir yöne değil her yöne uygulanıyor.</p>
+      <p><strong>-reverse ile sıra değiştirmek.</strong> <code>row-reverse</code> ve <code>column-reverse</code> yalnızca görsel sırayı değiştiriyor. Ekran okuyucu ve klavyeyle gezinme hâlâ HTML'deki sırayı izliyor. Göze düzgün görünen bir menü, Tab tuşuyla gezen biri için karmakarışık olabilir. Sıra gerçekten farklı olmalıysa HTML'i değiştirmek daha dürüst bir çözüm. Bu, listedeki en sinsi tuzak, çünkü ekranda hiçbir hata görünmüyor.</p>
+      <h3>Abartılan ve gerçek olan</h3>
+      <p>Flexbox'ı "her yerleşim derdinin çözümü" diye anlatmak abartı. Tek boyutlu bir araç ve bunu saklamıyor. Öte yandan "Flexbox zor, ezber ister" algısı da haksız. Akılda tutulacak şey çok az: iki eksen ve hangi özelliğin hangisine baktığı.</p>
+      <p>Karşı görüşün de hakkını vereyim. Bazıları "yatay/dikey" kestirmesinin yeni başlayan için daha hızlı olduğunu, eksen dilinin gereksiz soyut kaldığını düşünebilir. Bana kalırsa gündelik işlerin büyük kısmı <code>row</code> ile yapıldığı için bu kestirme çoğu zaman tutuyor da; bu bir tahmin, elimde bunu ölçen bir kaynak yok. Ama <code>column</code>'a geçtiğiniz ilk gün kestirme sizi yarı yolda bırakıyor ve neden bıraktığını da söylemiyor. Eksen modeli ise ilk günden sona kadar aynı kalıyor. MDN'in Flexbox anlatımının da bu kestirmeye değil, eksen tanımlarına dayanması bence boşuna değil. Bu yüzden en baştan eksenlerle başlamak, sonradan yanlış bir kuralı söküp atmaktan çok daha ucuz.</p>
+      <p>Abartılan bir başka şey de "Flexbox mu Grid mi?" kavgası. İkisi rakip değil, farklı soruların cevabı. Bana sorarsanız, bir sayfa iskeletini Grid'le kurup içindeki butonları Flexbox'la dizmek gayet doğal bir ikili.</p>
+      <p>Öğrenciyseniz önerim basit: hizalama yazmadan önce kâğıda bir ok çizin. Öğeler hangi yöne diziliyor? O sizin ana ekseniniz ve <code>justify-content</code>'in alanı. Ona dik olan her şey <code>align-items</code>'ın. Ok çizmek alışkanlık olunca tahmin yürütmek de bitiyor.</p>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox" target="_blank" rel="noopener">MDN Learn: Flexbox</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" target="_blank" rel="noopener">MDN: Basic concepts of flexbox</a></li>
+        <li><a href="https://web.dev/learn/css/flexbox" target="_blank" rel="noopener">web.dev Learn CSS: Flexbox</a></li>
+        <li><a href="https://www.w3.org/TR/css-flexbox-1/" target="_blank" rel="noopener">W3C CSS Flexible Box Layout Module Level 1</a></li>
+      </ul>
+    </div><nav class="pn"><a href="/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur"><small>← Önceki yazı</small>Cookie, session ve localStorage: oturum bilgisi nerede durur?</a><span></span></nav><p><a class="more" href="/blog">← Tüm yazılar</a></p></article>
+</main>
+<footer class="foot"><div class="wrap"><b>Berkay Çınar</b><span>Yazılım Mühendisliği Öğrencisi · Ankara</span><a href="mailto:berkaycnr6767@gmail.com">berkaycnr6767@gmail.com</a><span>© 2026</span></div></footer>
+<script src="/content/posts.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/blog.js" defer></script>
+<script src="/assets/js/reveal.js" defer></script>
+</body>
+</html>

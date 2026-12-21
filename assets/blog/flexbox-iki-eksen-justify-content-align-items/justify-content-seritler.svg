@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340">
+  <title>justify-content distributions</title>
+  <desc>Three stacked strips with three boxes each: packed at the start, grouped in the center, spread to both ends and the middle; a black arrow below marks the main axis</desc>
+  <rect x="1.5" y="1.5" width="697" height="337" fill="#f3f2ee" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- serit 1: basa yasli -->
+  <rect x="56" y="30" width="600" height="72" fill="#0b0b0b"/>
+  <rect x="50" y="24" width="600" height="72" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="62" y="38" width="70" height="44" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="144" y="38" width="70" height="44" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="226" y="38" width="70" height="44" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- serit 2: ortada toplu -->
+  <rect x="56" y="120" width="600" height="72" fill="#0b0b0b"/>
+  <rect x="50" y="114" width="600" height="72" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="233" y="128" width="70" height="44" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="315" y="128" width="70" height="44" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="397" y="128" width="70" height="44" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- serit 3: uclara ve ortaya esit dagilmis -->
+  <rect x="56" y="210" width="600" height="72" fill="#0b0b0b"/>
+  <rect x="50" y="204" width="600" height="72" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="62" y="218" width="70" height="44" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="315" y="218" width="70" height="44" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+  <rect x="568" y="218" width="70" height="44" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- ana eksen -->
+  <line x1="50" y1="310" x2="628" y2="310" stroke="#0b0b0b" stroke-width="8"/>
+  <polygon points="624,296 650,310 624,324" fill="#0b0b0b"/>
+</svg>
