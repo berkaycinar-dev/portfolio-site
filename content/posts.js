@@ -20,6 +20,87 @@
 */
 window.POSTS = [
   {
+    slug: "tekillik-nedir-kendini-gelistiren-yapay-zeka",
+    issue: 6,
+    date: "2026-12-28",
+    tag: "Yapay Zekâ",
+    title: "Tekillik nedir? Kendini geliştiren yapay zekâya bir döngü gibi bakmak",
+    summary: "Zekâ patlaması, süper zekâ, AGI, tekillik: hepsi aynı sohbette geçiyor ama aynı şey değiller. Hepsini birbirine bağlayan fikir, kendini iyileştiren bir döngü.",
+    body: `
+      <p>"Tekillik" kelimesini duyunca aklınıza ya kırmızı gözlü robotlar ya da takvimde işaretli bir kıyamet günü geliyor olabilir. İkisini de kenara koyalım. Bu kelimenin arkasında gayet sakin konuşulabilecek bir fikir var: kendini geliştiren bir şey, geliştikçe daha da hızlı gelişir mi?</p>
+      <h2>Tekillik ne demek?</h2>
+      <p>Kelime matematikten tanıdık. Orada tekillik, kabaca, bir denklemin patladığı, artık düzgün bir cevap vermediği nokta. Teknoloji için kullanılması 1958'e kadar gidiyor. Bugünkü anlamıyla yayılması ise bilimkurgu yazarı Vernor Vinge ile fütürist Ray Kurzweil'in yazdıkları sayesinde.</p>
+      <p>Vinge'in kastettiği, insanüstü zekânın ortaya çıktığı ve elimizdeki modellerin çöpe gittiği nokta. Yani tekillik, ötesini bugünkü kafayla tahmin edemediğimiz bir eşik.</p>
+      <h2>Zekâ patlaması ve kendini iyileştiren döngü</h2>
+      <p>Peki o eşiğe nasıl gelinir? Çok bilinen bir cevap istatistikçi I. J. Good'dan, 1965'ten. Good, her zihinsel işte insanı çok geride bırakan bir makine hayal etti ve ona "ultra zeki makine" dedi. Bugün "süper zekâ" derken aşağı yukarı bunu kastediyoruz.</p>
+      <p>Sonra şunu fark etti: makine tasarlamak da zihinsel bir iş. O zaman bu makine kendinden iyisini tasarlayabilir, o da bir sonrakini. Good bu zincirleme gelişmeye "zekâ patlaması" adını verdi.</p>
+      <p>Bir benzetmeyle düşünün: bir atölye, elindeki aletlerle daha iyi aletler yapıyor. Yeni aletlerle bir sonraki takımı daha da iyi yapıyor. Atölyenin ürünü, aynı zamanda üretim aracı. Kendini iyileştiren döngü dediğimiz şey bu: çıktı, yeniden girdi oluyor.</p>
+      <figure><img src="/assets/blog/tekillik-nedir-kendini-gelistiren-yapay-zeka/kendini-besleyen-dongu.svg" alt="Küçük bir kareden çıkan siyah ok daha büyük bir kareye varıyor; büyük kareden çıkan kalın kırmızı ok başa dönüyor, yani çıktı yeniden girdi oluyor." loading="lazy"></figure>
+      <h2>Azalan getiri, hızlanan getiri</h2>
+      <p>Döngünün dönmesi tek başına patlama demek değil. Her turun ne kadar kazandırdığına bakmak lazım ve burada üç olasılık var.</p>
+      <p>Kazanç her turda küçülebilir. Atölye ilk seferde çok şey düzeltir, sonra düzeltecek şey bulmak zorlaşır. Buna <strong>azalan getiri</strong> deniyor ve gelişme zamanla yavaşlıyor. Kazanç hep aynı oranda kalabilir, o zaman bildiğimiz üstel büyüme çıkar. Ya da her iyileşme bir sonrakini daha da kolaylaştırır. Ben buna <strong>hızlanan getiri</strong> diyeceğim, zekâ patlamasının en çarpıcı hali bu.</p>
+      <figure><img src="/assets/blog/tekillik-nedir-kendini-gelistiren-yapay-zeka/uc-egri.svg" alt="Aynı noktadan çıkan üç eğri: gri olan düzleşiyor, siyah olan düzenli yükseliyor, kırmızı olan giderek dikleşiyor." loading="lazy"></figure>
+      <p>Üç eğri başta birbirine çok yakın. O yüzden hızlı bir başlangıca bakıp sonunu söyleyemezsiniz.</p>
+      <h2>AGI, süper zekâ, bilinç: hangisi hangisi?</h2>
+      <p>Bu kelimeler sık sık birbirinin yerine kullanılıyor, oysa farklı sorulara cevap veriyorlar.</p>
+      <p><strong>AGI</strong>, yani genel yapay zekâ, bir yetenek düzeyi: sistem ne kadar çeşitli işi ne kadar iyi yapıyor? Google DeepMind araştırmacıları bunu tek bir çizgi yerine basamaklar halinde düşünmeyi öneriyor. <strong>Süper zekâ</strong> o merdivenin en üstü. <strong>Tekillik</strong> ise bir basamağın adı değil, kendini besleyen gelişmenin bizi götürebileceği eşik. AGI'ye ulaşmak, gerisinin kendiliğinden geleceğini garanti etmiyor.</p>
+      <p><strong>Bilinç</strong> bambaşka bir soru. Döngünün dönmesi için makinenin bir şey hissetmesi gerekmiyor, daha iyi sistem tasarlaması yeterli.</p>
+      <h2>Yorum: döngü patlar mı, yavaşlar mı?</h2>
+      <p>Bana kalırsa fikrin kendisi ciddi, ona biçilen tarihler abartılı. Benim için işin düğümlendiği yer de getiri sorusu.</p>
+      <p>Filozof David Chalmers argümanın en kritik varsayımını burada görüyor: zekâ arttıkça tasarım yeteneği de aynı oranda artmalı. Kendisi bunu makul buluyor. Ama kazanç her turda erirse patlama beklentisinin dayanağı epey zayıflıyor.</p>
+      <p>Yavaşlar diyenlerin elinde güzel bir örnek var. 2020 tarihli bir çalışmaya bakılırsa, çiplerdeki yoğunluğu ikiye katlamak için gereken araştırmacı sayısı 1970'lerin başındakinin 18 katını geçmiş. Dışarıdan düzgün görünen büyüme, içeride giderek artan bir emekle ayakta duruyor. Bir de fiziksel dünya var: yeni bir modeli eğitmek zaman, çip ve elektrik istiyor. Bunun kazancı küçülteceği benim çıkarımım, kanıtlanmış bir şey değil.</p>
+      <p>Hızlanır diyenler de boş konuşmuyor. Araştırmacılar Daniel Eth ve Tom Davidson'a göre yapay zekâ araştırması tamamen otomatikleşirse, donanım sabit kalsa bile yazılımdaki ilerleme hızlanabilir. Eğitim süresinin bunu durdurmaktan çok geciktireceğini düşünüyorlar. Yine de verdikleri aralık, hem hızlanan hem sönen senaryoyu içine alacak kadar geniş.</p>
+      <h2>Bugün ne biliyoruz?</h2>
+      <p>Akla hemen şu geliyor: "Yapay zekâ zaten kod yazıyor, demek ki döngü başladı." Burada iki soruyu ayırmak lazım: Yapay zekâ geliştiriciyi hızlandırıyor mu? Peki kendi gelişimini hızlandırıyor mu?</p>
+      <p>İlki bile göründüğünden zor ölçülüyor. Yapay zekânın yeteneklerini ölçen araştırma kuruluşu METR'in 2025 başındaki küçük deneyinde, deneyimli geliştiriciler yapay zekâyla yavaşladı ama hızlandıklarını sandı. O günden beri durum muhtemelen iyileşti, ne kadar iyileştiğini ise METR de söyleyemiyor. Üstelik çok commit atmak çok ürün çıkarmak demek değil: bir araştırmaya göre commit sayısındaki büyük artış, yayımlanan sürümlere gelene kadar epey küçülüyor.</p>
+      <p>İkinci soruya METR tek bir şirkette, Anthropic'te cevap aradı. Modellerin son dönemde belirgin biçimde daha hızlı ilerlediğini ve bunun çoğunun muhtemelen yapay zekâdan geldiğini tahmin ediyorlar. Ama belirsizliğin yüksek olduğunu kendileri de söylüyor. Önemli kanıtların çoğunu da şirket kararttığı için bunu dışarıdan kontrol edemiyoruz.</p>
+      <p>Diyelim ki haklılar. Bu, atölyenin şu sıralar hızlı çalıştığını söyler, getirinin hep artacağını söylemez. METR bu konuda benden daha tedirgin: daha da hızlanma riskini ciddi buluyorlar, ama gözden kaçırdıkları bir engel olabileceğini de ekliyorlar.</p>
+      <h2>Tarih verenlere nasıl bakmalı?</h2>
+      <p>Önce neyin tarihini verdiklerine bakın, çünkü hepsi aynı şeyden söz etmiyor. Good, ultra zeki makinenin yirminci yüzyıl içinde yapılmasını yapılmamasından daha olası görüyordu. Olmadı. Vinge 1993'te, insanüstü zekânın 2005'ten önce ya da 2030'dan sonra ortaya çıkmasına şaşıracağını yazdı. Kurzweil'in 2024'te tekrarladığı 2045 ise insanla makinenin birleştiği bir tekillik için. Hepsi sahibinin tahmini.</p>
+      <p>Kendini iyileştiren döngü mantıklı bir düşünce ve "bilimkurgu" deyip geçmek kolaycılık olur. Ama getirisini ancak kabaca tahmin edebildiğimiz bir döngüye patlama tarihi vermek de fazla iddialı. Bugünkü kanıtla ben olsam ne "kesin geliyor" derdim ne de "asla olmaz".</p>
+      <p>Öğrenciyseniz buradan panik yerine birkaç iyi soru çıkarın. Biri size tekillikten söz ettiğinde sorun: Hangi anlamda kullanıyorsun? Bir yetenek düzeyinden mi bahsediyorsun, kendini besleyen bir süreçten mi? Her turda kazanç büyüyor mu, küçülüyor mu? Sohbet robotlardan döngüye kayarsa, doğru yerden konuşmaya başlamışsınız demektir.</p>
+    `,
+    en: {
+      tag: "AI",
+      title: "What is the singularity? Looking at self-improving AI as a loop",
+      summary: "Intelligence explosion, superintelligence, AGI, singularity: they all come up in the same conversation, but they aren't the same thing. The idea that ties them together is a loop that improves itself.",
+      body: `
+        <p>Hear the word "singularity" and you might picture red-eyed robots, or a doomsday circled on the calendar. Let's set both aside. Behind the word is an idea we can talk about quite calmly: if something can improve itself, does it get faster at improving as it goes?</p>
+        <h2>What does "singularity" mean?</h2>
+        <p>The word is familiar from math. There, a singularity is, roughly, a point where an equation blows up and stops giving you a sensible answer. Its use for technology goes back to 1958. Its current meaning spread through the writings of science fiction author Vernor Vinge and futurist Ray Kurzweil.</p>
+        <p>What Vinge had in mind was the point where superhuman intelligence appears and the models we have stop working. So the singularity is a threshold, and we can't predict what lies beyond it with today's thinking.</p>
+        <h2>The intelligence explosion and the self-improving loop</h2>
+        <p>So how would we get to that threshold? One well-known answer comes from the statistician I. J. Good, in 1965. Good imagined a machine that leaves humans far behind at every intellectual task, and called it an "ultraintelligent machine". That's more or less what we mean today by "superintelligence".</p>
+        <p>Then he noticed something: designing machines is an intellectual task too. So this machine could design one better than itself, and that one could design the next. Good called this chain of improvements an "intelligence explosion".</p>
+        <p>Here's an analogy. A workshop uses the tools it has to make better tools. With those, it makes the next set better still. What the workshop produces is also what it produces with. That's the self-improving loop: the output becomes the input again.</p>
+        <figure><img src="/assets/blog/tekillik-nedir-kendini-gelistiren-yapay-zeka/kendini-besleyen-dongu.svg" alt="A black arrow leads from a small square to a larger one; a thick red arrow leaves the larger square and returns to the start, so the output becomes the input again." loading="lazy"></figure>
+        <h2>Diminishing returns, accelerating returns</h2>
+        <p>A loop that keeps turning doesn't mean an explosion by itself. You have to look at how much each round gains, and there are three possibilities.</p>
+        <p>The gain can shrink every round. The workshop fixes a lot the first time, then it gets harder to find things to fix. That's called <strong>diminishing returns</strong>, and progress slows down over time. The gain can stay at the same rate, which gives you plain old exponential growth. Or each improvement can make the next one even easier. I'll call that <strong>accelerating returns</strong> here, and it's the most dramatic form of an intelligence explosion.</p>
+        <figure><img src="/assets/blog/tekillik-nedir-kendini-gelistiren-yapay-zeka/uc-egri.svg" alt="Three curves leaving the same point: the grey one flattens out, the black one rises steadily, and the red one gets steeper and steeper." loading="lazy"></figure>
+        <p>All three curves are very close together at the start. That's why you can't look at a fast beginning and announce how it ends.</p>
+        <h2>AGI, superintelligence, consciousness: which is which?</h2>
+        <p>These words often get swapped for one another, but they answer different questions.</p>
+        <p><strong>AGI</strong>, or artificial general intelligence, is a level of ability: how wide a variety of tasks can the system do, and how well? Google DeepMind researchers suggest thinking of it as a series of levels rather than a single line to cross. <strong>Superintelligence</strong> is the top of that ladder. The <strong>singularity</strong> isn't the name of a rung. It's the threshold that self-feeding progress could take us to. Reaching AGI doesn't guarantee that the rest will follow on its own.</p>
+        <p><strong>Consciousness</strong> is another question entirely. The machine doesn't have to feel anything for the loop to turn. It only has to design better systems.</p>
+        <h2>My take: does the loop explode or slow down?</h2>
+        <p>If you ask me, the idea itself is serious and the dates attached to it are overblown. For me, it all hinges on the question of returns.</p>
+        <p>This is where the philosopher David Chalmers sees the argument's most critical assumption: as intelligence increases, the ability to design has to increase in proportion. He finds that plausible himself. But if the gain melts away every round, the case for expecting an explosion gets a lot weaker.</p>
+        <p>Those who say it slows down have a good example. According to a 2020 study, the number of researchers needed to double chip density had grown to more than 18 times what it was in the early 1970s. Growth that looks smooth from the outside is being held up by more and more effort on the inside. Then there's the physical world: training a new model takes time, chips and electricity. That this will shrink the gain is my own inference, not something proven.</p>
+        <p>Those who say it speeds up have a real argument too. According to researchers Daniel Eth and Tom Davidson, if AI research becomes fully automated, software progress could accelerate even with hardware held fixed. They think training time would more likely delay this than stop it. Still, the range they give is wide enough to include both the scenario that accelerates and the one that fizzles out.</p>
+        <h2>What do we know today?</h2>
+        <p>One thought comes up right away: "AI already writes code, so the loop has started." There are two questions to separate here. Is AI speeding up developers? And is it speeding up its own development?</p>
+        <p>Even the first is harder to measure than it looks. METR is a research organization that measures what AI can do. In its small experiment in early 2025, experienced developers got slower with AI but believed they had sped up. Things have probably improved since then, but even METR can't say by how much. Besides, making lots of commits doesn't mean shipping lots of product: according to one study, a large increase in commits shrinks considerably by the time it reaches published releases.</p>
+        <p>METR looked for an answer to the second question at a single company, Anthropic. It estimates that models have recently been improving noticeably faster, and that most of the speedup likely comes from AI. But the authors say themselves that the uncertainty is high. The company also redacted most of the evidence that mattered most, so we can't check it from the outside.</p>
+        <p>Let's say they're right. That tells us the workshop is running fast at the moment. It doesn't tell us that returns will keep growing. METR is more worried about this than I am: they consider the risk of even faster acceleration significant, though they add that they may be missing an obstacle.</p>
+        <h2>What should we make of people who give dates?</h2>
+        <p>First check what the date is for, because they aren't all talking about the same thing. Good thought it more likely than not that an ultraintelligent machine would be built within the twentieth century. It wasn't. In 1993, Vinge wrote that he'd be surprised if superhuman intelligence arrived before 2005 or after 2030. Kurzweil's 2045, which he repeated in 2024, is for a singularity in which humans and machines merge. All of these are personal predictions.</p>
+        <p>A loop that improves itself is a reasonable idea, and waving it off as "science fiction" is the easy way out. But putting an explosion date on a loop whose returns we can only roughly estimate is claiming too much. On today's evidence, I wouldn't say "it's definitely coming", and I wouldn't say "it'll never happen" either.</p>
+        <p>If you're a student, there's no need to panic. Take a few good questions with you instead. The next time someone brings up the singularity, ask: Which meaning are you using? Are you talking about a level of ability, or a process that feeds itself? Is the gain growing or shrinking each round? If the conversation drifts from robots to the loop, you've started talking in the right place.</p>
+      `
+    }
+  },
+  {
     slug: "flexbox-iki-eksen-justify-content-align-items",
     issue: 5,
     date: "2026-12-21",
@@ -72,13 +153,6 @@ window.POSTS = [
       <p>Karşı görüşün de hakkını vereyim. Bazıları "yatay/dikey" kestirmesinin yeni başlayan için daha hızlı olduğunu, eksen dilinin gereksiz soyut kaldığını düşünebilir. Bana kalırsa gündelik işlerin büyük kısmı <code>row</code> ile yapıldığı için bu kestirme çoğu zaman tutuyor da; bu bir tahmin, elimde bunu ölçen bir kaynak yok. Ama <code>column</code>'a geçtiğiniz ilk gün kestirme sizi yarı yolda bırakıyor ve neden bıraktığını da söylemiyor. Eksen modeli ise ilk günden sona kadar aynı kalıyor. MDN'in Flexbox anlatımının da bu kestirmeye değil, eksen tanımlarına dayanması bence boşuna değil. Bu yüzden en baştan eksenlerle başlamak, sonradan yanlış bir kuralı söküp atmaktan çok daha ucuz.</p>
       <p>Abartılan bir başka şey de "Flexbox mu Grid mi?" kavgası. İkisi rakip değil, farklı soruların cevabı. Bana sorarsanız, bir sayfa iskeletini Grid'le kurup içindeki butonları Flexbox'la dizmek gayet doğal bir ikili.</p>
       <p>Öğrenciyseniz önerim basit: hizalama yazmadan önce kâğıda bir ok çizin. Öğeler hangi yöne diziliyor? O sizin ana ekseniniz ve <code>justify-content</code>'in alanı. Ona dik olan her şey <code>align-items</code>'ın. Ok çizmek alışkanlık olunca tahmin yürütmek de bitiyor.</p>
-      <h2>Kaynaklar</h2>
-      <ul>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox" target="_blank" rel="noopener">MDN Learn: Flexbox</a></li>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" target="_blank" rel="noopener">MDN: Basic concepts of flexbox</a></li>
-        <li><a href="https://web.dev/learn/css/flexbox" target="_blank" rel="noopener">web.dev Learn CSS: Flexbox</a></li>
-        <li><a href="https://www.w3.org/TR/css-flexbox-1/" target="_blank" rel="noopener">W3C CSS Flexible Box Layout Module Level 1</a></li>
-      </ul>
     `,
     en: {
       tag: "CSS",
@@ -130,13 +204,6 @@ window.POSTS = [
         <p>To be fair to the other side: some people might say the "horizontal/vertical" shortcut is quicker for beginners and that the axis vocabulary is needlessly abstract. My guess is that since most everyday work happens in <code>row</code>, the shortcut does hold most of the time, though I don't have a source that measures it. But the first day you switch to <code>column</code>, the shortcut leaves you stranded and doesn't tell you why. The axis model stays the same from day one. I don't think it's a coincidence that MDN's Flexbox guide is built on the axis definitions rather than that shortcut. That's why starting with axes is far cheaper than ripping out a wrong rule later.</p>
         <p>Another overhyped thing is the "Flexbox or Grid?" fight. They aren't rivals; they answer different questions. If you ask me, building a page skeleton with Grid and lining up the buttons inside it with Flexbox is a perfectly natural pairing.</p>
         <p>If you're a student, my advice is simple: before you write any alignment, draw an arrow on paper. Which way are the items laid out? That's your main axis, and it's <code>justify-content</code>'s territory. Everything perpendicular to it belongs to <code>align-items</code>. Once drawing the arrow becomes a habit, the guessing stops.</p>
-        <h2>Sources</h2>
-        <ul>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox" target="_blank" rel="noopener">MDN Learn: Flexbox</a></li>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" target="_blank" rel="noopener">MDN: Basic concepts of flexbox</a></li>
-          <li><a href="https://web.dev/learn/css/flexbox" target="_blank" rel="noopener">web.dev Learn CSS: Flexbox</a></li>
-          <li><a href="https://www.w3.org/TR/css-flexbox-1/" target="_blank" rel="noopener">W3C CSS Flexible Box Layout Module Level 1</a></li>
-        </ul>
       `
     }
   },
@@ -181,15 +248,6 @@ localStorage.getItem("tema"); // "koyu"</code></pre>
       <p>Kolay düşülen bir karışıklık "session = cookie" sanmak. Değil: cookie taşıyıcı, session sunucudaki kayıt. Bunu bildiğinde "oturumu sunucudan nasıl sonlandırırım" gibi sorular da netleşiyor, çünkü kayıt senin sunucunda duruyor.</p>
       <p>Karşı tarafın argümanına da yer vereyim. Ayrı bir API'ye bağlanan tek sayfa uygulaması yazarken oturum bilgisini localStorage'a koymak en kısa yol gibi görünüyor ve gerçekten kısa. Ama OWASP'ın Session Management rehberi alternatif olarak HttpOnly cookie'yi ya da Backend-for-Frontend desenini (tarayıcıyla API arasına kendi sunucunu koymak) öneriyor. Kısa yolu seçeceksen bedelini bilerek seç.</p>
       <p>Sonraki projende giriş sistemini kurarken geliştirici araçlarını aç, depolama bölümüne bak ve hangi bilginin nerede durduğunu kendi gözünle gör. Kimlik cookie'de, tercih localStorage'da, asıl oturum sunucuda mı? Değilse bir şeyler yerinde değil.</p>
-      <h2>Kaynaklar</h2>
-      <ul>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" target="_blank" rel="noopener">MDN: Using HTTP cookies</a></li>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API" target="_blank" rel="noopener">MDN: Web Storage API</a></li>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API" target="_blank" rel="noopener">MDN: Using the Web Storage API</a></li>
-        <li><a href="https://html.spec.whatwg.org/multipage/webstorage.html" target="_blank" rel="noopener">WHATWG HTML Living Standard: Web storage</a></li>
-        <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Session Management Cheat Sheet</a></li>
-        <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP HTML5 Security Cheat Sheet</a></li>
-      </ul>
     `,
     en: {
       tag: "Web",
@@ -229,15 +287,6 @@ localStorage.getItem("theme"); // "dark"</code></pre>
         <p>An easy mix-up is thinking "session = cookie". It isn't: the cookie is the carrier, the session is the record on the server. Once you know that, questions like "how do I end a session from the server" get clearer, because the record sits on your server.</p>
         <p>Now the other side's argument. When you're writing a single-page app that talks to a separate API, putting login state in localStorage looks like the shortest path, and it really is short. But OWASP's Session Management cheat sheet suggests HttpOnly cookies or a Backend-for-Frontend pattern (putting your own server between the browser and the API) as alternatives. If you take the shortcut, take it knowing the price.</p>
         <p>In your next project, when you build a login system, open the developer tools, look at the storage section and see with your own eyes which piece of info lives where. Identity in the cookie, preferences in localStorage, the real session on the server? If not, something's off.</p>
-        <h2>Sources</h2>
-        <ul>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" target="_blank" rel="noopener">MDN: Using HTTP cookies</a></li>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API" target="_blank" rel="noopener">MDN: Web Storage API</a></li>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API" target="_blank" rel="noopener">MDN: Using the Web Storage API</a></li>
-          <li><a href="https://html.spec.whatwg.org/multipage/webstorage.html" target="_blank" rel="noopener">WHATWG HTML Living Standard: Web storage</a></li>
-          <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Session Management Cheat Sheet</a></li>
-          <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP HTML5 Security Cheat Sheet</a></li>
-        </ul>
       `
     }
   },
@@ -309,24 +358,6 @@ jobs:
       <p>CD tarafına gelince: otomatik deploy cazip, "push'la, site güncellensin" kim istemez. Ama sıralama önemli. Kırık kodu yakalayan bir kapın yoksa, CD kırık kodu da aynı hızla yayına taşır. Önce CI, sonra CD.</p>
       <p>Karşı görüşü de hakkıyla söyleyeyim. Tek kişilik, iki dosyalık bir proje için pipeline kurmak gereksiz tören gibi gelebilir ve bu bazen doğru. Bir de baştan bilmekte fayda olan kenar durumlar var. Biri repoyu kendi hesabına kopyalayıp (fork) oradan pull request açtığında, gizli anahtarların (secret; <code>GITHUB_TOKEN</code> dışında) runner'a verilmiyor. setup-node da yüksek yetkili ya da hassas bilgiye erişen workflow'larda, önbellek gerekmiyorsa otomatik önbelleği kapatmayı öneriyor. Bunlar bilmen gereken ayrıntılar, korkman gereken şeyler değil. Public repoda standart runner'lar ücretsiz olduğu için de "maliyet" bahanesi pek kalmıyor.</p>
       <p>Bir sonraki projende ilk commit'lerden birinde bu dosyayı ekle. Kırmızı çarpıyı ilk gördüğünde moralin bozulmasın: o çarpı birinin sabahını kurtarmış oluyor.</p>
-      <h2>Kaynaklar</h2>
-      <ul>
-        <li><a href="https://docs.github.com/en/actions/get-started/understand-github-actions" target="_blank" rel="noopener">GitHub Docs: Understanding GitHub Actions</a></li>
-        <li><a href="https://docs.github.com/en/actions/get-started/continuous-integration" target="_blank" rel="noopener">GitHub Docs: Continuous integration</a></li>
-        <li><a href="https://docs.github.com/en/actions/get-started/continuous-deployment" target="_blank" rel="noopener">GitHub Docs: Continuous deployment</a></li>
-        <li><a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs" target="_blank" rel="noopener">GitHub Docs: Building and testing Node.js</a></li>
-        <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" target="_blank" rel="noopener">GitHub Docs: Workflow syntax for GitHub Actions</a></li>
-        <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener">GitHub Docs: Events that trigger workflows</a></li>
-        <li><a href="https://docs.github.com/en/actions/get-started/quickstart" target="_blank" rel="noopener">GitHub Docs: Quickstart for GitHub Actions</a></li>
-        <li><a href="https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes" target="_blank" rel="noopener">GitHub Docs: Setting exit codes for actions</a></li>
-        <li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches" target="_blank" rel="noopener">GitHub Docs: About protected branches</a></li>
-        <li><a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs: Billing and usage</a></li>
-        <li><a href="https://github.com/actions/checkout" target="_blank" rel="noopener">actions/checkout</a></li>
-        <li><a href="https://github.com/actions/setup-node" target="_blank" rel="noopener">actions/setup-node</a></li>
-        <li><a href="https://docs.npmjs.com/cli/v11/commands/npm-ci" target="_blank" rel="noopener">npm Docs: npm ci</a></li>
-        <li><a href="https://nodejs.org/api/test.html" target="_blank" rel="noopener">Node.js Docs: Test runner</a></li>
-        <li><a href="https://github.com/nodejs/Release" target="_blank" rel="noopener">Node.js Release schedule</a></li>
-      </ul>
     `,
     en: {
       tag: "DevOps",
@@ -393,24 +424,6 @@ jobs:
         <p>As for CD: automatic deploys are tempting. Who doesn't want "push, and the site updates"? But order matters. Without a gate that catches broken code, CD ships broken code to production just as fast. CI first, then CD.</p>
         <p>To be fair to the other side: for a one-person, two-file project, a pipeline can feel like pointless ceremony, and sometimes that's true. There are also a few edge cases worth knowing from day one. When someone copies the repo to their own account (a fork) and opens a pull request from there, your secrets (other than <code>GITHUB_TOKEN</code>) aren't passed to the runner. And setup-node recommends turning off automatic caching in workflows with elevated privileges or access to sensitive information, when caching isn't needed. These are details to know, not reasons to be scared. And since standard runners are free for public repos, "it costs money" doesn't really hold up as an excuse.</p>
         <p>In your next project, add this file in one of the first commits. When you see that red cross for the first time, don't let it ruin your mood: it just saved someone's morning.</p>
-        <h2>Sources</h2>
-        <ul>
-          <li><a href="https://docs.github.com/en/actions/get-started/understand-github-actions" target="_blank" rel="noopener">GitHub Docs: Understanding GitHub Actions</a></li>
-          <li><a href="https://docs.github.com/en/actions/get-started/continuous-integration" target="_blank" rel="noopener">GitHub Docs: Continuous integration</a></li>
-          <li><a href="https://docs.github.com/en/actions/get-started/continuous-deployment" target="_blank" rel="noopener">GitHub Docs: Continuous deployment</a></li>
-          <li><a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs" target="_blank" rel="noopener">GitHub Docs: Building and testing Node.js</a></li>
-          <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" target="_blank" rel="noopener">GitHub Docs: Workflow syntax for GitHub Actions</a></li>
-          <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener">GitHub Docs: Events that trigger workflows</a></li>
-          <li><a href="https://docs.github.com/en/actions/get-started/quickstart" target="_blank" rel="noopener">GitHub Docs: Quickstart for GitHub Actions</a></li>
-          <li><a href="https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes" target="_blank" rel="noopener">GitHub Docs: Setting exit codes for actions</a></li>
-          <li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches" target="_blank" rel="noopener">GitHub Docs: About protected branches</a></li>
-          <li><a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs: Billing and usage</a></li>
-          <li><a href="https://github.com/actions/checkout" target="_blank" rel="noopener">actions/checkout</a></li>
-          <li><a href="https://github.com/actions/setup-node" target="_blank" rel="noopener">actions/setup-node</a></li>
-          <li><a href="https://docs.npmjs.com/cli/v11/commands/npm-ci" target="_blank" rel="noopener">npm Docs: npm ci</a></li>
-          <li><a href="https://nodejs.org/api/test.html" target="_blank" rel="noopener">Node.js Docs: Test runner</a></li>
-          <li><a href="https://github.com/nodejs/Release" target="_blank" rel="noopener">Node.js Release schedule</a></li>
-        </ul>
       `
     }
   },
@@ -473,14 +486,6 @@ server: { proxy: { '/api': { target: 'http://localhost:4000', changeOrigin: true
       <p>Bence asıl önemli yanlış anlama bu. CORS'u API'yi koruyan bir duvar sanmak kolay: "yalnız benim sitem erişebilsin diye origin'i kısıtladım, tamam." Ama yukarıda gördük, basit istekte istek sunucuya ulaşıyor, tarayıcı yalnız cevabı sayfadan saklıyor. Curl ise CORS'u hiç umursamıyor. MDN'in same-origin sayfası da başka origin'den gelen yazmaları engellemek için CORS'u değil, tahmin edilemez bir CSRF token'ını gösteriyor. Buradan çıkardığım sonuç şu: CORS, kullanıcının tarayıcısındaki veriyi başka sitelerin koduna karşı korur, senin sunucunu korumaz. "Kim neye erişebilir?" sorusunun cevabı hâlâ kimlik doğrulama ve yetkilendirmede.</p>
       <p>Karşı tarafı da hakkıyla söyleyeyim: CORS'un tasarımı varsayılan olarak güvenli. Hiçbir şey yapmayan bir sunucu başka origin'lerin okumasına kapalı kalıyor, izin açıkça verilmek zorunda. Tarayıcıdaki kullanıcı için bu gerçek bir koruma. Abartılan kısım korumanın kendisi değil, kapsamı.</p>
       <p>Bir dahaki kırmızı hatada frontend koduna dokunmadan önce tek bir soru sor: sunucu bu origin'e izin verdiğini söyledi mi?</p>
-      <h2>Kaynaklar</h2>
-      <ul>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS" target="_blank" rel="noopener">MDN: Cross-Origin Resource Sharing (CORS)</a></li>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy" target="_blank" rel="noopener">MDN: Same-origin policy</a></li>
-        <li><a href="https://fetch.spec.whatwg.org/#http-cors-protocol" target="_blank" rel="noopener">WHATWG Fetch Standard: CORS protocol</a></li>
-        <li><a href="https://expressjs.com/en/resources/middleware/cors/" target="_blank" rel="noopener">Express: cors middleware</a></li>
-        <li><a href="https://vite.dev/config/server-options.html#server-proxy" target="_blank" rel="noopener">Vite: server.proxy</a></li>
-      </ul>
     `,
     en: {
       tag: "Web",
@@ -538,14 +543,6 @@ server: { proxy: { '/api': { target: 'http://localhost:4000', changeOrigin: true
         <p>To me, this is the misunderstanding that matters most. It's easy to see CORS as a wall around your API: "I restricted the origin so only my site can access it, done." But as we saw, a simple request reaches the server; the browser only hides the response from the page. And curl ignores CORS entirely. MDN's same-origin page also points to an unguessable CSRF token, not CORS, for blocking cross-origin writes. My takeaway: CORS protects the data in the user's browser from other sites' code. It doesn't protect your server. "Who can access what?" is still answered by authentication and authorization.</p>
         <p>To be fair to the other side: CORS is secure by default. A server that does nothing stays closed to cross-origin reads; permission must be granted explicitly. For the user in the browser, that's real protection. What gets overstated isn't the protection, it's its reach.</p>
         <p>Next time you see that red error, ask one question before touching your frontend code: did the server say it allows this origin?</p>
-        <h2>Sources</h2>
-        <ul>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS" target="_blank" rel="noopener">MDN: Cross-Origin Resource Sharing (CORS)</a></li>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy" target="_blank" rel="noopener">MDN: Same-origin policy</a></li>
-          <li><a href="https://fetch.spec.whatwg.org/#http-cors-protocol" target="_blank" rel="noopener">WHATWG Fetch Standard: CORS protocol</a></li>
-          <li><a href="https://expressjs.com/en/resources/middleware/cors/" target="_blank" rel="noopener">Express: cors middleware</a></li>
-          <li><a href="https://vite.dev/config/server-options.html#server-proxy" target="_blank" rel="noopener">Vite: server.proxy</a></li>
-        </ul>
       `
     }
   },
@@ -624,16 +621,6 @@ Soru: JWT nedir?</code></pre>
       <p><strong>En sık hata.</strong> Aramaya bakmadan "model kötü" demek. Bu bir çıkarım ama bence sağlam: model yalnız ona verilen metni okur, arama yanlış parçayı getirdiyse cevap da ona dayanır. Cevap kötüyse önce aramanın ne bulduğuna bak.</p>
       <p><strong>Nasıl başlarım?</strong> Ben olsam yukarıdaki kodla başlardım. Kendi ders notlarını birkaç paragrafa böl, aramayı kendin yaz, çıkan prompt'u bir sohbet aracına yapıştır. Sonra arama kısmını değiştirip gömmeyi dene.</p>
       <p>Önce elle dene, sonra aracı seç; hangi parçanın ne işe yaradığını bilerek seçmiş olursun.</p>
-      <h2>Kaynaklar</h2>
-      <ul>
-        <li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis ve ark. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></li>
-        <li><a href="https://docs.langchain.com/oss/python/langchain/rag" target="_blank" rel="noopener">LangChain dokümanı: RAG öğreticisi</a></li>
-        <li><a href="https://huggingface.co/docs/transformers/model_doc/rag" target="_blank" rel="noopener">Hugging Face Transformers dokümanı: RAG model sayfası</a></li>
-        <li><a href="https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity" target="_blank" rel="noopener">Elasticsearch dokümanı: Similarity module</a></li>
-        <li><a href="https://developers.openai.com/api/docs/guides/embeddings" target="_blank" rel="noopener">OpenAI dokümanı: Embeddings rehberi</a></li>
-        <li><a href="https://arxiv.org/abs/2407.16833" target="_blank" rel="noopener">Li ve ark. (2024), Retrieval Augmented Generation or Long-Context LLMs?</a></li>
-        <li><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Liu ve ark. (2023), Lost in the Middle</a></li>
-      </ul>
     `,
     en: {
       tag: "RAG",
@@ -707,16 +694,6 @@ Question: What is a JWT?</code></pre>
         <p><strong>The most common mistake.</strong> Blaming the model without looking at the search. This is an inference, but I think a solid one: the model reads only the text it's given, so if the search brought back the wrong piece, the answer rests on it. When an answer is bad, first look at what the search found.</p>
         <p><strong>Where to start?</strong> I'd start with the code above. Split your own lecture notes into a few paragraphs, write the search yourself, and paste the resulting prompt into a chat tool. Then swap out the search part and try embeddings.</p>
         <p>Try it by hand first, then pick a tool; that way you'll choose it knowing what each piece does.</p>
-        <h2>Sources</h2>
-        <ul>
-          <li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis et al. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></li>
-          <li><a href="https://docs.langchain.com/oss/python/langchain/rag" target="_blank" rel="noopener">LangChain docs: RAG tutorial</a></li>
-          <li><a href="https://huggingface.co/docs/transformers/model_doc/rag" target="_blank" rel="noopener">Hugging Face Transformers docs: RAG model page</a></li>
-          <li><a href="https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity" target="_blank" rel="noopener">Elasticsearch docs: Similarity module</a></li>
-          <li><a href="https://developers.openai.com/api/docs/guides/embeddings" target="_blank" rel="noopener">OpenAI docs: Embeddings guide</a></li>
-          <li><a href="https://arxiv.org/abs/2407.16833" target="_blank" rel="noopener">Li et al. (2024), Retrieval Augmented Generation or Long-Context LLMs?</a></li>
-          <li><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Liu et al. (2023), Lost in the Middle</a></li>
-        </ul>
       `
     }
   }

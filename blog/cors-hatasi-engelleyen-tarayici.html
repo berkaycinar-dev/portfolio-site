@@ -93,14 +93,6 @@ server: { proxy: { '/api': { target: 'http://localhost:4000', changeOrigin: true
       <p>Bence asıl önemli yanlış anlama bu. CORS'u API'yi koruyan bir duvar sanmak kolay: "yalnız benim sitem erişebilsin diye origin'i kısıtladım, tamam." Ama yukarıda gördük, basit istekte istek sunucuya ulaşıyor, tarayıcı yalnız cevabı sayfadan saklıyor. Curl ise CORS'u hiç umursamıyor. MDN'in same-origin sayfası da başka origin'den gelen yazmaları engellemek için CORS'u değil, tahmin edilemez bir CSRF token'ını gösteriyor. Buradan çıkardığım sonuç şu: CORS, kullanıcının tarayıcısındaki veriyi başka sitelerin koduna karşı korur, senin sunucunu korumaz. "Kim neye erişebilir?" sorusunun cevabı hâlâ kimlik doğrulama ve yetkilendirmede.</p>
       <p>Karşı tarafı da hakkıyla söyleyeyim: CORS'un tasarımı varsayılan olarak güvenli. Hiçbir şey yapmayan bir sunucu başka origin'lerin okumasına kapalı kalıyor, izin açıkça verilmek zorunda. Tarayıcıdaki kullanıcı için bu gerçek bir koruma. Abartılan kısım korumanın kendisi değil, kapsamı.</p>
       <p>Bir dahaki kırmızı hatada frontend koduna dokunmadan önce tek bir soru sor: sunucu bu origin'e izin verdiğini söyledi mi?</p>
-      <h2>Kaynaklar</h2>
-      <ul>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS" target="_blank" rel="noopener">MDN: Cross-Origin Resource Sharing (CORS)</a></li>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy" target="_blank" rel="noopener">MDN: Same-origin policy</a></li>
-        <li><a href="https://fetch.spec.whatwg.org/#http-cors-protocol" target="_blank" rel="noopener">WHATWG Fetch Standard: CORS protocol</a></li>
-        <li><a href="https://expressjs.com/en/resources/middleware/cors/" target="_blank" rel="noopener">Express: cors middleware</a></li>
-        <li><a href="https://vite.dev/config/server-options.html#server-proxy" target="_blank" rel="noopener">Vite: server.proxy</a></li>
-      </ul>
     </div><nav class="pn"><a href="/blog/rag-kutuphane-degil-fikir"><small>← Önceki yazı</small>RAG bir kütüphane değil, bir fikir</a><a class="r" href="/blog/ci-cd-nedir-github-actions-ilk-otomatik-test"><small>Sonraki yazı →</small>CI/CD nedir? GitHub Actions ile ilk otomatik testini kur</a></nav><p><a class="more" href="/blog">← Tüm yazılar</a></p></article>
 </main>
 <footer class="foot"><div class="wrap"><b>Berkay Çınar</b><span>Yazılım Mühendisliği Öğrencisi · Ankara</span><a href="mailto:berkaycnr6767@gmail.com">berkaycnr6767@gmail.com</a><span>© 2026</span></div></footer>

@@ -75,15 +75,6 @@ localStorage.getItem("tema"); // "koyu"</code></pre>
       <p>Kolay düşülen bir karışıklık "session = cookie" sanmak. Değil: cookie taşıyıcı, session sunucudaki kayıt. Bunu bildiğinde "oturumu sunucudan nasıl sonlandırırım" gibi sorular da netleşiyor, çünkü kayıt senin sunucunda duruyor.</p>
       <p>Karşı tarafın argümanına da yer vereyim. Ayrı bir API'ye bağlanan tek sayfa uygulaması yazarken oturum bilgisini localStorage'a koymak en kısa yol gibi görünüyor ve gerçekten kısa. Ama OWASP'ın Session Management rehberi alternatif olarak HttpOnly cookie'yi ya da Backend-for-Frontend desenini (tarayıcıyla API arasına kendi sunucunu koymak) öneriyor. Kısa yolu seçeceksen bedelini bilerek seç.</p>
       <p>Sonraki projende giriş sistemini kurarken geliştirici araçlarını aç, depolama bölümüne bak ve hangi bilginin nerede durduğunu kendi gözünle gör. Kimlik cookie'de, tercih localStorage'da, asıl oturum sunucuda mı? Değilse bir şeyler yerinde değil.</p>
-      <h2>Kaynaklar</h2>
-      <ul>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" target="_blank" rel="noopener">MDN: Using HTTP cookies</a></li>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API" target="_blank" rel="noopener">MDN: Web Storage API</a></li>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API" target="_blank" rel="noopener">MDN: Using the Web Storage API</a></li>
-        <li><a href="https://html.spec.whatwg.org/multipage/webstorage.html" target="_blank" rel="noopener">WHATWG HTML Living Standard: Web storage</a></li>
-        <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Session Management Cheat Sheet</a></li>
-        <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP HTML5 Security Cheat Sheet</a></li>
-      </ul>
     </div><nav class="pn"><a href="/blog/ci-cd-nedir-github-actions-ilk-otomatik-test"><small>← Önceki yazı</small>CI/CD nedir? GitHub Actions ile ilk otomatik testini kur</a><a class="r" href="/blog/flexbox-iki-eksen-justify-content-align-items"><small>Sonraki yazı →</small>Flexbox'ta iki eksen: justify-content ile align-items neyi hizalıyor?</a></nav><p><a class="more" href="/blog">← Tüm yazılar</a></p></article>
 </main>
 <footer class="foot"><div class="wrap"><b>Berkay Çınar</b><span>Yazılım Mühendisliği Öğrencisi · Ankara</span><a href="mailto:berkaycnr6767@gmail.com">berkaycnr6767@gmail.com</a><span>© 2026</span></div></footer>

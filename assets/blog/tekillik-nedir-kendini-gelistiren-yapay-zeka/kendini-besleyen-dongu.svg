@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340">
+  <title>Self-feeding loop</title>
+  <desc>An arrow leads from a small square to a larger square; a thick red arrow leaves the larger square and returns to the start</desc>
+  <rect x="1.5" y="1.5" width="697" height="337" fill="#f3f2ee" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- girdi: kucuk kare -->
+  <rect x="96" y="91" width="90" height="90" fill="#0b0b0b"/>
+  <rect x="90" y="85" width="90" height="90" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- uretim oku -->
+  <line x1="200" y1="130" x2="394" y2="130" stroke="#0b0b0b" stroke-width="8"/>
+  <polygon points="390,112 420,130 390,148" fill="#0b0b0b"/>
+
+  <!-- cikti: daha buyuk kare -->
+  <rect x="436" y="46" width="180" height="180" fill="#0b0b0b"/>
+  <rect x="430" y="40" width="180" height="180" fill="#dcdad0" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- geri besleme (kirmizi vurgu) -->
+  <polyline points="520,234 520,290 135,290 135,214" fill="none" stroke="#d90000" stroke-width="14" stroke-linejoin="miter"/>
+  <polygon points="109,220 135,188 161,220" fill="#d90000"/>
+</svg>

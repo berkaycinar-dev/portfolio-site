@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" width="700" height="440">
+  <title>Three curves from one start</title>
+  <desc>Three curves share the same start and first step; the grey one flattens, the black one keeps rising steadily, the red one gets steeper and steeper</desc>
+  <rect x="1.5" y="1.5" width="697" height="437" fill="#f3f2ee" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- cizim alani, sert golge -->
+  <rect x="46" y="34" width="624" height="384" fill="#0b0b0b"/>
+  <rect x="40" y="28" width="624" height="384" fill="#ffffff" stroke="#0b0b0b" stroke-width="3"/>
+
+  <!-- esit aralikli turlar -->
+  <path d="M220 30V410M360 30V410M500 30V410M640 30V410" fill="none" stroke="#d6d5cf" stroke-width="2"/>
+
+  <!-- dogrusal olcek: y = 380 - (deger - 100) * 1.4271; dort tur -->
+  <!-- carpan 2: 100, 110, 132, 184.8, 332.6 -->
+  <path d="M80 380L220 365.7C266.7 360.9 313.3 351 360 334.3C406.7 317.6 453.3 300.7 500 259C546.7 217.3 593.3 148 640 48" fill="none" stroke="#d90000" stroke-width="7"/>
+  <circle cx="640" cy="48" r="10" fill="#d90000"/>
+  <!-- carpan 0.5: 100, 110, 115.5, 118.4, 119.9 -->
+  <path d="M80 380L220 365.7C266.7 360.9 313.3 359.7 360 357.9C406.7 356.1 453.3 354.8 500 353.8C546.7 352.8 593.3 352.1 640 351.6" fill="none" stroke="#6b6b66" stroke-width="7"/>
+  <circle cx="640" cy="351.6" r="10" fill="#6b6b66"/>
+  <!-- carpan 1: 100, 110, 121, 133.1, 146.4 -->
+  <path d="M80 380L220 365.7C266.7 360.9 313.3 355.5 360 350C406.7 344.5 453.3 338.8 500 332.8C546.7 326.8 593.3 320.5 640 313.8" fill="none" stroke="#0b0b0b" stroke-width="7"/>
+  <circle cx="640" cy="313.8" r="10" fill="#0b0b0b"/>
+
+  <!-- ortak baslangic -->
+  <circle cx="80" cy="380" r="12" fill="#0b0b0b"/>
+</svg>

@@ -102,24 +102,6 @@ jobs:
       <p>CD tarafına gelince: otomatik deploy cazip, "push'la, site güncellensin" kim istemez. Ama sıralama önemli. Kırık kodu yakalayan bir kapın yoksa, CD kırık kodu da aynı hızla yayına taşır. Önce CI, sonra CD.</p>
       <p>Karşı görüşü de hakkıyla söyleyeyim. Tek kişilik, iki dosyalık bir proje için pipeline kurmak gereksiz tören gibi gelebilir ve bu bazen doğru. Bir de baştan bilmekte fayda olan kenar durumlar var. Biri repoyu kendi hesabına kopyalayıp (fork) oradan pull request açtığında, gizli anahtarların (secret; <code>GITHUB_TOKEN</code> dışında) runner'a verilmiyor. setup-node da yüksek yetkili ya da hassas bilgiye erişen workflow'larda, önbellek gerekmiyorsa otomatik önbelleği kapatmayı öneriyor. Bunlar bilmen gereken ayrıntılar, korkman gereken şeyler değil. Public repoda standart runner'lar ücretsiz olduğu için de "maliyet" bahanesi pek kalmıyor.</p>
       <p>Bir sonraki projende ilk commit'lerden birinde bu dosyayı ekle. Kırmızı çarpıyı ilk gördüğünde moralin bozulmasın: o çarpı birinin sabahını kurtarmış oluyor.</p>
-      <h2>Kaynaklar</h2>
-      <ul>
-        <li><a href="https://docs.github.com/en/actions/get-started/understand-github-actions" target="_blank" rel="noopener">GitHub Docs: Understanding GitHub Actions</a></li>
-        <li><a href="https://docs.github.com/en/actions/get-started/continuous-integration" target="_blank" rel="noopener">GitHub Docs: Continuous integration</a></li>
-        <li><a href="https://docs.github.com/en/actions/get-started/continuous-deployment" target="_blank" rel="noopener">GitHub Docs: Continuous deployment</a></li>
-        <li><a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs" target="_blank" rel="noopener">GitHub Docs: Building and testing Node.js</a></li>
-        <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" target="_blank" rel="noopener">GitHub Docs: Workflow syntax for GitHub Actions</a></li>
-        <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener">GitHub Docs: Events that trigger workflows</a></li>
-        <li><a href="https://docs.github.com/en/actions/get-started/quickstart" target="_blank" rel="noopener">GitHub Docs: Quickstart for GitHub Actions</a></li>
-        <li><a href="https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes" target="_blank" rel="noopener">GitHub Docs: Setting exit codes for actions</a></li>
-        <li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches" target="_blank" rel="noopener">GitHub Docs: About protected branches</a></li>
-        <li><a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs: Billing and usage</a></li>
-        <li><a href="https://github.com/actions/checkout" target="_blank" rel="noopener">actions/checkout</a></li>
-        <li><a href="https://github.com/actions/setup-node" target="_blank" rel="noopener">actions/setup-node</a></li>
-        <li><a href="https://docs.npmjs.com/cli/v11/commands/npm-ci" target="_blank" rel="noopener">npm Docs: npm ci</a></li>
-        <li><a href="https://nodejs.org/api/test.html" target="_blank" rel="noopener">Node.js Docs: Test runner</a></li>
-        <li><a href="https://github.com/nodejs/Release" target="_blank" rel="noopener">Node.js Release schedule</a></li>
-      </ul>
     </div><nav class="pn"><a href="/blog/cors-hatasi-engelleyen-tarayici"><small>← Önceki yazı</small>CORS hatası: engelleyen sunucu değil, tarayıcı</a><a class="r" href="/blog/cookie-session-localstorage-oturum-bilgisi-nerede-durur"><small>Sonraki yazı →</small>Cookie, session ve localStorage: oturum bilgisi nerede durur?</a></nav><p><a class="more" href="/blog">← Tüm yazılar</a></p></article>
 </main>
 <footer class="foot"><div class="wrap"><b>Berkay Çınar</b><span>Yazılım Mühendisliği Öğrencisi · Ankara</span><a href="mailto:berkaycnr6767@gmail.com">berkaycnr6767@gmail.com</a><span>© 2026</span></div></footer>
